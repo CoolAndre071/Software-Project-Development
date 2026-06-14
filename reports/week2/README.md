@@ -1,0 +1,122 @@
+# Week 2 Report — KOYASH
+
+## Project
+
+**Project name:** KOYASH  
+**Short description:** KOYASH is a web service for personalized skincare product selection.
+
+**License:** [MIT License](../../LICENSE)
+
+## User stories
+
+[User stories and MoSCoW priorities](user-stories.md)
+
+## Prototype and interface artifacts
+
+Primary external interface: graphical web interface.
+
+Interactive Figma / Figma Make prototype:
+
+[insert Figma prototype link]
+
+Covered stable user story IDs:
+
+- US-01
+- US-02
+- US-03
+- US-04
+- US-05
+- US-09
+- US-10
+
+## MVP v0
+
+[MVP v0 report](mvp-v0-report.md)
+
+Deployment URL:
+
+[insert deployed link]
+
+Local setup instructions:
+
+[Root README](../../README.md)
+
+Public video demonstration:
+
+[insert video link]
+
+## Pull requests / merge requests
+
+Minimal MR template:
+
+[.gitlab/merge_request_templates/Default.md](../../.gitlab/merge_request_templates/Default.md)
+
+Reviewed MR:
+
+[insert reviewed MR link]
+
+## Link checking
+
+Lychee configuration:
+
+[insert link if configured]
+
+Latest successful protected-default-branch run:
+
+[insert pipeline link]
+
+Excluded Lychee links:
+
+- [insert link] — manually verified, excluded because [reason].
+
+## Screenshots
+
+### Protected default branch settings
+
+![Protected default branch](images/protected-branch.png)
+
+### Example reviewed MR
+
+![Reviewed MR](images/reviewed-mr.png)
+
+### Selected prototype
+
+![Prototype](images/prototype.png)
+
+### MVP v0
+
+![MVP v0](images/mvp-v0.png)
+
+## Coverage
+
+The prototype covers:
+
+- US-01: Complete skincare questionnaire
+- US-02: Choose budget range
+- US-03: Receive personalized skincare set
+- US-04: See why each product was selected
+- US-05: View recommendation result in a clear format
+- US-09: Experience a warm and trustworthy interface
+- US-10: Follow a clear step-by-step flow
+
+MVP v0 is documented in:
+
+[MVP v0 report](mvp-v0-report.md)
+
+## Customer review
+
+Customer meeting transcript:
+
+[Customer meeting transcript](customer-meeting-transcript.md)
+
+Customer meeting summary:
+
+[Customer meeting summary](customer-meeting-summary.md)
+
+## Week 2 analysis
+
+[Week 2 analysis](analysis.md)
+
+## LLM report
+
+[LLM usage report](llm-report.md)
