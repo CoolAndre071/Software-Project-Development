@@ -45,7 +45,7 @@ Local setup instructions:
 
 Public video demonstration:
 
-[to be added after recording]
+[KOYASH MVP v0 video demonstration](https://drive.google.com/file/d/1C0737CSndX4ehsRAqF_oqjVH1mkjWFWP/view?usp=sharing)
 
 ## Pull requests / merge requests
 

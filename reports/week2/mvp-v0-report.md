@@ -12,7 +12,7 @@ https://koyash-bvqnujjsq-koyash-s-projects.vercel.app
 
 ## Public video demonstration
 
-[to be added after recording]
+https://drive.google.com/file/d/1C0737CSndX4ehsRAqF_oqjVH1mkjWFWP/view?usp=sharing
 
 The video is shorter than two minutes and shows the smoke-check scenario.
 
