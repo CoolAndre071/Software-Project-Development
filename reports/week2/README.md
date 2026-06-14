@@ -61,15 +61,19 @@ Reviewed MR:
 
 Lychee configuration:
 
-[insert link if configured]
+[lychee.toml](../../lychee.toml)
 
 Latest successful protected-default-branch run:
 
-[insert pipeline link]
+[Latest successful Lychee pipeline](PASTE_PIPELINE_LINK_HERE)
 
 Excluded Lychee links:
 
-- [insert link] — manually verified, excluded because [reason].
+- Figma prototype link — excluded because Figma links require dynamic browser access and may be incorrectly reported by automated link checkers. Manually verified in browser: yes.
+- Google Drive MVP v0 video link — excluded because Google Drive access can be incorrectly reported by automated link checkers. Manually verified in browser: yes.
+- Vercel MVP v0 deployment link — excluded because the GitLab runner timed out when checking it, while the deployment was manually verified in an incognito browser. Manually verified in browser: yes.
+- shadcn/ui attribution link — excluded because the GitLab runner timed out while checking the attribution source. Manually verified in browser: yes.
+- Unsplash attribution links — excluded because the GitLab runner timed out while checking the attribution source and license pages. Manually verified in browser: yes.
 
 ## Screenshots
 

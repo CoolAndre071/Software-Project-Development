@@ -1,10 +1,13 @@
 # Lychee link checker configuration for KOYASH
 
 exclude = [
-  "https://drive.google.com/.*",
-  "https://www.figma.com/.*"
+  "https://drive\\.google\\.com/.*",
+  "https://www\\.figma\\.com/.*",
+  "https://koyash-bvqnujjsq-koyash-s-projects\\.vercel\\.app/.*",
+  "https://ui\\.shadcn\\.com/.*",
+  "https://unsplash\\.com/.*"
 ]
 
 accept = [200, 204, 206, 301, 302, 403, 429]
-timeout = 20
-max_retries = 2
+timeout = 60
+max_retries = 3
