@@ -65,7 +65,7 @@ Lychee configuration:
 
 Latest successful protected-default-branch run:
 
-Pending. This run is used to validate the updated Lychee configuration. The link to the successful pipeline will be added after the pipeline passes.
+[Latest successful Lychee pipeline](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/pipelines/46035)
 
 Excluded Lychee links:
 
