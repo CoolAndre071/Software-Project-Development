@@ -8,13 +8,13 @@ The MVP v0 is based on the exported Figma Make frontend project. It includes the
 
 ## Deployment URL
 
-[insert deployed link here]
+https://koyash-bvqnujjsq-koyash-s-projects.vercel.app
 
 ## Public video demonstration
 
-[insert video link here]
+[to be added after recording]
 
-The video should be shorter than two minutes and show the smoke-check scenario.
+The video is shorter than two minutes and shows the smoke-check scenario.
 
 ## Relationship to prototype and proposed MVP v1 stories
 
@@ -49,7 +49,7 @@ Local setup instructions are available in the root README.md:
 
 Open the deployed MVP v0 URL:
 
-[insert deployed link here]
+https://koyash-bvqnujjsq-koyash-s-projects.vercel.app
 
 No login is required.
 

@@ -15,9 +15,11 @@
 
 Primary external interface: graphical web interface.
 
-Interactive Figma / Figma Make prototype:
+Interactive prototype / MVP v0:
 
-[insert Figma prototype link]
+[KOYASH Interactive Prototype / MVP v0](https://koyash-bvqnujjsq-koyash-s-projects.vercel.app)
+
+The deployed web application is used both as the selected interactive prototype and as MVP v0 because it is based on the exported Figma Make project and demonstrates the main KOYASH user flow.
 
 Covered stable user story IDs:
 
@@ -35,7 +37,7 @@ Covered stable user story IDs:
 
 Deployment URL:
 
-[insert deployed link]
+[KOYASH MVP v0 Deployment](https://koyash-bvqnujjsq-koyash-s-projects.vercel.app)
 
 Local setup instructions:
 
@@ -43,7 +45,7 @@ Local setup instructions:
 
 Public video demonstration:
 
-[insert video link]
+[to be added after recording]
 
 ## Pull requests / merge requests
 
