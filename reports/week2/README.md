@@ -45,7 +45,7 @@ Local setup instructions:
 
 Public video demonstration:
 
-[to be added after recording]
+[KOYASH MVP v0 video demonstration](https://drive.google.com/file/d/1C0737CSndX4ehsRAqF_oqjVH1mkjWFWP/view?usp=sharing)
 
 ## Pull requests / merge requests
 
@@ -55,7 +55,7 @@ Minimal MR template:
 
 Reviewed MR:
 
-[insert reviewed MR link]
+[Update Week 2 report artifacts](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/2)
 
 ## Link checking
 
