@@ -65,7 +65,7 @@ Lychee configuration:
 
 Latest successful protected-default-branch run:
 
-[Latest successful Lychee pipeline](PASTE_PIPELINE_LINK_HERE)
+Pending. This run is used to validate the updated Lychee configuration. The link to the successful pipeline will be added after the pipeline passes.
 
 Excluded Lychee links:
 
