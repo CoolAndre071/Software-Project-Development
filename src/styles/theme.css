@@ -3,26 +3,26 @@
 :root {
   --font-size: 16px;
   /* KOYASH brand palette */
-  --background: #D8BDC2;
+  --background: #EAD9DD;
   --foreground: #3A1F0F;
-  --card: #F2E8EA;
+  --card: #F8EFEF;
   --card-foreground: #3A1F0F;
-  --popover: #F2E8EA;
+  --popover: #F8EFEF;
   --popover-foreground: #3A1F0F;
   --primary: #2D5016;
   --primary-foreground: #F0EDDF;
   --secondary: #8FA882;
   --secondary-foreground: #1A3309;
-  --muted: #C9AAB0;
+  --muted: #CEBABE;
   --muted-foreground: #6B3A2A;
   --accent: #A8C4D4;
   --accent-foreground: #1E3D4E;
   --destructive: #c0392b;
   --destructive-foreground: #ffffff;
-  --border: rgba(58, 31, 15, 0.15);
+  --border: rgba(58, 31, 15, 0.12);
   --input: transparent;
-  --input-background: #EAD9DC;
-  --switch-background: #B89AA0;
+  --input-background: #E5D0D4;
+  --switch-background: #C0A4AB;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --ring: #8FA882;

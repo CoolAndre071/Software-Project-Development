@@ -9,340 +9,430 @@ const steps = [
   {
     num: "01",
     title: "Расскажите о себе",
-    desc: "Ответьте на несколько вопросов о вашей коже, образе жизни и заботах. Это займёт не более пяти минут.",
+    desc: "Несколько вопросов о вашей коже, образе жизни и пожеланиях. Это займёт около пяти минут.",
   },
   {
     num: "02",
-    title: "Мы изучим ваш ответ",
-    desc: "Наш метод учитывает тип кожи, возраст, климат, стресс и привычки — как делала бы это мудрая бабушка.",
+    title: "KOYASH изучит ответы",
+    desc: "Тип кожи, возраст, беспокойства и привычки — всё это учитывается при подборе. Без шаблонов.",
   },
   {
     num: "03",
-    title: "Получите свой уход",
-    desc: "Персонализированный список средств и советов, составленный специально для вашей кожи.",
+    title: "Получите свой ритуал",
+    desc: "Персональные рекомендации с объяснениями: что, когда и почему подходит именно вам.",
   },
 ];
 
-
-const principles = [
+const features = [
   {
     icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <path d="M16 6 C12 2 4 6 4 12 C4 20 16 28 16 28 C16 28 28 20 28 12 C28 6 20 2 16 6Z" stroke="#2D5016" strokeWidth="1.5" fill="#8FA882" fillOpacity="0.3"/>
-        <path d="M16 10 L16 22 M10 16 L22 16" stroke="#2D5016" strokeWidth="1.2" strokeLinecap="round"/>
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+        <path d="M5 8 C5 5 8 3 13 3 C18 3 21 5 21 8 L21 20 C21 22 18 23 13 23 C8 23 5 22 5 20Z" fill="#A8C4D4" fillOpacity="0.3" stroke="#1E3D4E" strokeWidth="1.1"/>
+        <path d="M9 9 L17 9 M9 13 L17 13 M9 17 L14 17" stroke="#1E3D4E" strokeWidth="1" strokeLinecap="round"/>
       </svg>
     ),
-    title: "С заботой, без спешки",
-    desc: "Мы не торопимся дать вам совет. Сначала — слушаем.",
+    title: "Анкета с логикой",
+    desc: "Вопросы учитывают тип кожи, возраст, образ жизни и конкретные беспокойства — не случайная выборка.",
   },
   {
     icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <circle cx="16" cy="16" r="10" stroke="#2D5016" strokeWidth="1.5" fill="#A8C4D4" fillOpacity="0.3"/>
-        <path d="M10 16 C12 12 16 10 20 12 C22 16 20 20 16 22 C12 22 10 20 10 16Z" stroke="#2D5016" strokeWidth="1.2" fill="#A8C4D4" fillOpacity="0.4"/>
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+        <circle cx="13" cy="13" r="9" fill="#8FA882" fillOpacity="0.25" stroke="#2D5016" strokeWidth="1.1"/>
+        <path d="M9 13 C9 10 11 8 13 8 C15 8 17 10 17 13 C17 16 15 18 13 18 C11 18 9 16 9 13Z" fill="#8FA882" fillOpacity="0.4" stroke="#2D5016" strokeWidth="0.9"/>
+        <circle cx="13" cy="13" r="2.5" fill="#2D5016" fillOpacity="0.4"/>
       </svg>
     ),
-    title: "Природные решения",
-    desc: "Мягкие, проверенные ингредиенты. Без агрессии и химии.",
+    title: "База средств",
+    desc: "Подбор из реальных категорий уходовой косметики с учётом ваших предпочтений.",
   },
   {
     icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <path d="M8 26 L8 12 C8 8 12 6 16 6 C20 6 24 8 24 12 L24 26" stroke="#2D5016" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M12 26 L12 18 C12 16 14 14 16 14 C18 14 20 16 20 18 L20 26" stroke="#2D5016" strokeWidth="1.2" fill="#8FA882" fillOpacity="0.35"/>
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+        <path d="M4 20 L4 8 C4 6 7 4 13 4 C19 4 22 6 22 8 L22 20" stroke="#2D5016" strokeWidth="1.1" strokeLinecap="round"/>
+        <path d="M8 20 L8 14 C8 12 10 11 13 11 C16 11 18 12 18 14 L18 20" fill="#8FA882" fillOpacity="0.3" stroke="#2D5016" strokeWidth="0.9"/>
       </svg>
     ),
-    title: "Только для вас",
-    desc: "Никаких шаблонов. Каждая рекомендация — индивидуальна.",
+    title: "Состав и ингредиенты",
+    desc: "KOYASH объясняет, какие компоненты стоит искать на упаковке — и почему они важны для вас.",
   },
   {
     icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden>
-        <path d="M6 22 C10 18 14 16 16 16 C18 16 22 18 26 22" stroke="#2D5016" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M16 6 C16 6 10 10 10 16 C10 20 12 22 16 24 C20 22 22 20 22 16 C22 10 16 6 16 6Z" fill="#8FA882" fillOpacity="0.3" stroke="#2D5016" strokeWidth="1.2"/>
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+        <path d="M13 4 C13 4 6 8 6 13 C6 17 9 21 13 21 C17 21 20 17 20 13 C20 8 13 4 13 4Z" fill="#A8C4D4" fillOpacity="0.3" stroke="#1E3D4E" strokeWidth="1.1"/>
+        <path d="M9 14 L12 17 L17 11" stroke="#1E3D4E" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    title: "Честно и понятно",
-    desc: "Простым языком — без сложных терминов и маркетинга.",
+    title: "Понятные объяснения",
+    desc: "Каждая рекомендация сопровождается коротким объяснением: почему именно это и когда использовать.",
+  },
+  {
+    icon: (
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+        <rect x="4" y="6" width="18" height="14" rx="3" fill="rgba(216,189,194,0.4)" stroke="#6B3A2A" strokeWidth="1.1"/>
+        <path d="M8 11 L10 13 L14 9" stroke="#6B3A2A" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M16 10 L18 10 M16 14 L18 14" stroke="#6B3A2A" strokeWidth="1" strokeLinecap="round"/>
+      </svg>
+    ),
+    title: "Учёт бюджета",
+    desc: "Расскажите о комфортном ценовом диапазоне — KOYASH не будет советовать то, что не подходит вам по цене.",
+  },
+  {
+    icon: (
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden>
+        <path d="M5 18 C8 14 11 12 13 12 C15 12 18 14 21 18" stroke="#2D5016" strokeWidth="1.1" strokeLinecap="round"/>
+        <path d="M13 4 C10 7 10 11 13 13 C16 11 16 7 13 4Z" fill="#8FA882" fillOpacity="0.35" stroke="#2D5016" strokeWidth="1"/>
+      </svg>
+    ),
+    title: "Мягкий путь",
+    desc: "Не маркетплейс, не каталог. Осознанный выбор через диалог — спокойно и без давления.",
   },
 ];
+
+const S = {
+  serif: "'Playfair Display', serif" as const,
+  sans: "'Lato', sans-serif" as const,
+  fg: "var(--foreground)" as const,
+  muted: "var(--muted-foreground)" as const,
+  primary: "var(--primary)" as const,
+  primaryFg: "var(--primary-foreground)" as const,
+  card: "var(--card)" as const,
+  border: "var(--border)" as const,
+};
+
+const Btn = ({
+  onClick,
+  variant = "primary",
+  children,
+  size = "md",
+}: {
+  onClick?: () => void;
+  variant?: "primary" | "outline" | "ghost";
+  children: React.ReactNode;
+  size?: "sm" | "md" | "lg";
+}) => {
+  const pad = size === "lg" ? "1rem 2.5rem" : size === "sm" ? "0.45rem 1.1rem" : "0.8rem 1.9rem";
+  const fs = size === "lg" ? "1rem" : size === "sm" ? "0.82rem" : "0.9rem";
+  return (
+    <button
+      onClick={onClick}
+      className="transition-all duration-200 hover:opacity-85 active:scale-95"
+      style={{
+        background:
+          variant === "primary" ? S.primary : variant === "outline" ? "transparent" : "transparent",
+        color:
+          variant === "primary" ? S.primaryFg : S.fg,
+        border:
+          variant === "outline" ? `1.5px solid rgba(58,31,15,0.22)` : "none",
+        borderRadius: "2rem",
+        padding: pad,
+        fontSize: fs,
+        fontFamily: S.sans,
+        cursor: "pointer",
+        fontWeight: 600,
+        letterSpacing: "0.01em",
+      }}
+    >
+      {children}
+    </button>
+  );
+};
 
 export function LandingPage({ onStart }: LandingPageProps) {
   return (
-    <div className="min-h-screen" style={{ background: "var(--background)", fontFamily: "'Lato', sans-serif", color: "var(--foreground)" }}>
-      {/* Nav */}
-      <nav className="flex items-center justify-between px-6 py-4 md:px-12 md:py-5" style={{ borderBottom: "1px solid rgba(58,31,15,0.1)" }}>
-        <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, fontSize: "1.5rem", color: "var(--foreground)", letterSpacing: "0.05em" }}>
+    <div className="min-h-screen" style={{ background: "var(--background)", fontFamily: S.sans, color: S.fg }}>
+
+      {/* ── Nav ─────────────────────────────────────── */}
+      <nav
+        className="flex items-center justify-between px-6 py-4 md:px-14"
+        style={{ borderBottom: "1px solid rgba(58,31,15,0.08)" }}
+      >
+        <span style={{ fontFamily: S.serif, fontWeight: 600, fontSize: "1.45rem", letterSpacing: "0.04em" }}>
           KOYASH
-        </div>
-        <div className="flex items-center gap-6">
-          <span className="hidden md:block" style={{ fontSize: "0.875rem", color: "var(--muted-foreground)", cursor: "pointer" }}>О нас</span>
-          <span className="hidden md:block" style={{ fontSize: "0.875rem", color: "var(--muted-foreground)", cursor: "pointer" }}>Как работает</span>
-          <button
-            onClick={onStart}
-            className="transition-all duration-200 hover:opacity-90 active:scale-95"
-            style={{
-              background: "var(--primary)",
-              color: "var(--primary-foreground)",
-              border: "none",
-              borderRadius: "2rem",
-              padding: "0.5rem 1.25rem",
-              fontSize: "0.875rem",
-              fontFamily: "'Lato', sans-serif",
-              cursor: "pointer",
-              fontWeight: 400,
-            }}
-          >
-            Начать
-          </button>
-        </div>
+        </span>
+        <Btn onClick={onStart} variant="primary" size="sm">
+          Подобрать уход
+        </Btn>
       </nav>
 
-      {/* Hero */}
+      {/* ── Hero ─────────────────────────────────────── */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24 md:px-12">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="mx-auto max-w-6xl px-6 py-14 md:py-20 md:px-14">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+
+            {/* Left copy */}
             <div className="relative z-10">
-              <div className="flex items-center gap-2 mb-6">
-                <BotanicalOrnament variant="sprig" color="#2D5016" size={28} />
-                <span style={{ fontSize: "0.8rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--secondary-foreground)", fontWeight: 700 }}>
+              <div className="flex items-center gap-2 mb-7">
+                <BotanicalOrnament variant="sprig" color="#2D5016" size={22} />
+                <span style={{
+                  fontSize: "0.72rem",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#2D5016",
+                  fontWeight: 700,
+                }}>
                   Персональный уход за кожей
                 </span>
               </div>
-              <h1
-                style={{
-                  fontFamily: "'Playfair Display', serif",
-                  fontSize: "clamp(2.4rem, 5vw, 3.6rem)",
-                  fontWeight: 600,
-                  lineHeight: 1.2,
-                  color: "var(--foreground)",
-                  marginBottom: "1.5rem",
-                }}
-              >
-                Ваша кожа заслуживает{" "}
-                <em style={{ fontStyle: "italic", color: "#2D5016" }}>настоящей заботы</em>
+
+              <h1 style={{
+                fontFamily: S.serif,
+                fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)",
+                fontWeight: 400,
+                lineHeight: 1.18,
+                color: S.fg,
+                marginBottom: "1.4rem",
+                letterSpacing: "-0.01em",
+              }}>
+                Уход, который{" "}
+                <em style={{ fontStyle: "italic", color: "#2D5016", fontWeight: 600 }}>
+                  подходит вам
+                </em>
+                {" "}— а не просто «для всех»
               </h1>
-              <p style={{ fontSize: "1.05rem", lineHeight: 1.75, color: "var(--muted-foreground)", marginBottom: "2rem", maxWidth: "480px" }}>
-                Мы не продаём косметику. Мы помогаем вам понять свою кожу — как
-                мудрая и заботливая бабушка, которая всегда знает, что посоветовать.
+
+              <p style={{
+                fontSize: "1rem",
+                lineHeight: 1.82,
+                color: S.muted,
+                marginBottom: "2rem",
+                maxWidth: "440px",
+                fontWeight: 300,
+              }}>
+                KOYASH помогает выбирать уходовую косметику спокойно и осознанно — через короткий
+                личный подбор, понятные объяснения и заботу о том, что действительно нужно именно вашей коже.
               </p>
+
               <div className="flex flex-wrap gap-3">
-                <button
-                  onClick={onStart}
-                  className="transition-all duration-200 hover:opacity-90 active:scale-95"
-                  style={{
-                    background: "var(--primary)",
-                    color: "var(--primary-foreground)",
-                    border: "none",
-                    borderRadius: "2rem",
-                    padding: "0.875rem 2rem",
-                    fontSize: "1rem",
-                    fontFamily: "'Lato', sans-serif",
-                    cursor: "pointer",
-                    fontWeight: 700,
-                  }}
-                >
-                  Узнать свой уход →
-                </button>
-                <button
-                  style={{
-                    background: "transparent",
-                    color: "var(--foreground)",
-                    border: "1.5px solid rgba(58,31,15,0.25)",
-                    borderRadius: "2rem",
-                    padding: "0.875rem 2rem",
-                    fontSize: "1rem",
-                    fontFamily: "'Lato', sans-serif",
-                    cursor: "pointer",
-                    fontWeight: 400,
-                  }}
-                >
-                  Как это работает
-                </button>
-              </div>
-              <div className="flex gap-6 mt-8">
-                {[["2 400+", "консультаций"], ["98%", "довольных"], ["5 мин", "на опрос"]].map(([n, l]) => (
-                  <div key={l}>
-                    <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.4rem", fontWeight: 600, color: "var(--foreground)" }}>{n}</div>
-                    <div style={{ fontSize: "0.75rem", color: "var(--muted-foreground)" }}>{l}</div>
-                  </div>
-                ))}
+                <Btn onClick={onStart} variant="primary" size="md">
+                  Подобрать уход
+                </Btn>
+                <Btn variant="outline" size="md">
+                  Как устроен подбор
+                </Btn>
               </div>
             </div>
 
-            {/* Hero image panel */}
+            {/* Right image */}
             <div className="relative flex justify-center">
               <div
                 className="relative rounded-3xl overflow-hidden"
-                style={{ width: "100%", maxWidth: "420px", aspectRatio: "3/4", background: "#C4A8B0" }}
+                style={{ width: "100%", maxWidth: "400px", aspectRatio: "3/4", background: "#C9B0B8" }}
               >
                 <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1566792505656-e82d93abac30?w=840&h=1120&fit=crop&auto=format"
-                  alt="Природные листья и ботанические элементы"
+                  src="https://images.unsplash.com/photo-1566792505656-e82d93abac30?w=800&h=1067&fit=crop&auto=format"
+                  alt="Ботанические листья, природные элементы"
                   className="w-full h-full object-cover"
-                  style={{ mixBlendMode: "multiply", opacity: 0.85 }}
+                  style={{ opacity: 0.82 }}
                 />
-                {/* overlay tint */}
-                <div className="absolute inset-0" style={{ background: "linear-gradient(160deg, rgba(216,189,194,0.3) 0%, rgba(45,80,22,0.15) 100%)" }} />
-                {/* corner ornament */}
-                <div className="absolute top-4 right-4">
-                  <BotanicalOrnament variant="corner-tl" color="#F0EDDF" size={56} />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(170deg, rgba(234,217,221,0.18) 0%, rgba(45,80,22,0.12) 100%)" }} />
+                <div className="absolute top-4 right-4 opacity-70">
+                  <BotanicalOrnament variant="corner-tl" color="#F5F0E8" size={52} />
                 </div>
-                {/* floating card */}
+                {/* Floating quote */}
                 <div
-                  className="absolute bottom-6 left-6 right-6 rounded-2xl p-4"
-                  style={{ background: "rgba(242,232,234,0.92)", backdropFilter: "blur(8px)" }}
+                  className="absolute bottom-5 left-5 right-5 rounded-2xl px-4 py-3"
+                  style={{ background: "rgba(248,239,239,0.93)", backdropFilter: "blur(10px)" }}
                 >
-                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "0.95rem", fontWeight: 600, color: "var(--foreground)", marginBottom: "0.3rem" }}>
+                  <p style={{
+                    fontFamily: S.serif,
+                    fontSize: "0.88rem",
+                    fontWeight: 500,
+                    fontStyle: "italic",
+                    color: S.fg,
+                    lineHeight: 1.5,
+                    marginBottom: "0.2rem",
+                  }}>
                     «Каждая кожа — своя история»
-                  </div>
-                  <div style={{ fontSize: "0.8rem", color: "var(--muted-foreground)" }}>
-                    Мы слушаем, прежде чем советовать
-                  </div>
+                  </p>
+                  <p style={{ fontSize: "0.75rem", color: S.muted, fontWeight: 300 }}>
+                    Сначала слушаем — потом советуем
+                  </p>
                 </div>
               </div>
-              {/* decorative branches */}
-              <div className="absolute -left-8 top-1/4 hidden md:block">
-                <BotanicalOrnament variant="branch-left" color="#2D5016" size={60} />
+              <div className="absolute -left-6 top-1/3 hidden md:block opacity-70">
+                <BotanicalOrnament variant="branch-left" color="#2D5016" size={52} />
               </div>
             </div>
           </div>
         </div>
 
-        {/* background botanical faint */}
-        <div className="absolute top-0 right-0 opacity-10 pointer-events-none hidden lg:block" style={{ transform: "rotate(15deg) translate(40px,-20px)" }}>
-          <BotanicalOrnament variant="branch-right" color="#2D5016" size={160} />
+        <div className="absolute top-0 right-0 opacity-8 pointer-events-none hidden lg:block" style={{ transform: "rotate(12deg) translate(50px,-10px)" }}>
+          <BotanicalOrnament variant="branch-right" color="#2D5016" size={140} />
         </div>
       </section>
 
-      {/* Divider ornament */}
-      <div className="flex justify-center py-4">
-        <BotanicalOrnament variant="divider" color="#6B3A2A" size={60} />
+      {/* ── Divider ─────────────────────────────────── */}
+      <div className="flex justify-center py-6">
+        <BotanicalOrnament variant="divider" color="#6B3A2A" size={55} />
       </div>
 
-      {/* Principles */}
-      <section className="mx-auto max-w-6xl px-6 md:px-12 py-12">
-        <div className="text-center mb-10">
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 600, color: "var(--foreground)", marginBottom: "0.6rem" }}>
-            Почему KOYASH
-          </h2>
-          <p style={{ color: "var(--muted-foreground)", fontSize: "0.95rem", maxWidth: "500px", margin: "0 auto" }}>
-            Мы не аптека и не магазин. Мы — ваш личный советник по уходу за кожей.
+      {/* ── Features / Why KOYASH ────────────────────── */}
+      <section className="mx-auto max-w-6xl px-6 md:px-14 py-10">
+        <div className="mb-10">
+          <p style={{
+            fontSize: "0.72rem",
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            color: "#2D5016",
+            fontWeight: 700,
+            marginBottom: "0.6rem",
+          }}>
+            Как работает подбор
           </p>
+          <h2 style={{
+            fontFamily: S.serif,
+            fontSize: "clamp(1.5rem, 2.8vw, 2rem)",
+            fontWeight: 400,
+            color: S.fg,
+            maxWidth: "480px",
+            lineHeight: 1.3,
+            letterSpacing: "-0.01em",
+          }}>
+            KOYASH — это не каталог и не маркетплейс.{" "}
+            <em style={{ fontStyle: "italic", fontWeight: 600, color: "#2D5016" }}>
+              Это диалог.
+            </em>
+          </h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-          {principles.map((p) => (
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {features.map((f) => (
             <div
-              key={p.title}
-              className="rounded-2xl p-5 flex flex-col gap-3 transition-transform duration-200 hover:-translate-y-1"
-              style={{ background: "var(--card)", border: "1px solid var(--border)" }}
+              key={f.title}
+              className="rounded-2xl p-5 flex flex-col gap-2.5 transition-transform duration-200 hover:-translate-y-0.5"
+              style={{ background: S.card, border: `1px solid ${S.border}` }}
             >
-              <div>{p.icon}</div>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, fontSize: "0.95rem", color: "var(--foreground)" }}>{p.title}</div>
-              <div style={{ fontSize: "0.82rem", lineHeight: 1.6, color: "var(--muted-foreground)" }}>{p.desc}</div>
+              <div className="mb-0.5">{f.icon}</div>
+              <div style={{
+                fontFamily: S.serif,
+                fontWeight: 600,
+                fontSize: "0.93rem",
+                color: S.fg,
+                lineHeight: 1.3,
+              }}>
+                {f.title}
+              </div>
+              <div style={{ fontSize: "0.82rem", lineHeight: 1.65, color: S.muted, fontWeight: 300 }}>
+                {f.desc}
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="py-14" style={{ background: "rgba(143,168,130,0.12)" }}>
-        <div className="mx-auto max-w-5xl px-6 md:px-12">
-          <div className="text-center mb-10">
+      {/* ── How it works ─────────────────────────────── */}
+      <section className="py-16" style={{ background: "rgba(143,168,130,0.1)" }}>
+        <div className="mx-auto max-w-5xl px-6 md:px-14">
+          <div className="text-center mb-12">
             <div className="flex justify-center mb-3">
-              <BotanicalOrnament variant="wreath-top" color="#2D5016" size={60} />
+              <BotanicalOrnament variant="wreath-top" color="#2D5016" size={56} />
             </div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 600, color: "var(--foreground)" }}>
-              Как это работает
+            <h2 style={{
+              fontFamily: S.serif,
+              fontSize: "clamp(1.5rem, 2.8vw, 2rem)",
+              fontWeight: 400,
+              color: S.fg,
+              letterSpacing: "-0.01em",
+            }}>
+              Три шага к вашему ритуалу
             </h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+
+          <div className="grid md:grid-cols-3 gap-10">
             {steps.map((s, i) => (
               <div key={s.num} className="flex flex-col gap-3 relative">
                 {i < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-4 left-full w-8 h-px" style={{ background: "rgba(45,80,22,0.2)", transform: "translateX(-50%)" }} />
+                  <div className="hidden md:block absolute top-5 left-full w-10 h-px" style={{ background: "rgba(45,80,22,0.18)", transform: "translateX(-50%)" }} />
                 )}
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: "var(--primary)", color: "var(--primary-foreground)" }}
-                >
-                  <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, fontSize: "0.9rem" }}>{s.num}</span>
+                <div style={{
+                  fontFamily: S.serif,
+                  fontWeight: 400,
+                  fontSize: "2rem",
+                  color: "#2D5016",
+                  opacity: 0.35,
+                  lineHeight: 1,
+                  marginBottom: "0.2rem",
+                  letterSpacing: "-0.02em",
+                }}>
+                  {s.num}
                 </div>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 600, fontSize: "1.1rem", color: "var(--foreground)" }}>{s.title}</div>
-                <div style={{ fontSize: "0.88rem", lineHeight: 1.7, color: "var(--muted-foreground)" }}>{s.desc}</div>
+                <div style={{ fontFamily: S.serif, fontWeight: 600, fontSize: "1rem", color: S.fg, lineHeight: 1.3 }}>
+                  {s.title}
+                </div>
+                <div style={{ fontSize: "0.85rem", lineHeight: 1.75, color: S.muted, fontWeight: 300 }}>
+                  {s.desc}
+                </div>
               </div>
             ))}
           </div>
-          <div className="text-center mt-10">
+
+          <div className="text-center mt-12">
+            <Btn onClick={onStart} variant="primary" size="lg">
+              Начать подбор
+            </Btn>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Closing CTA ──────────────────────────────── */}
+      <section className="mx-auto max-w-6xl px-6 md:px-14 py-16">
+        <div
+          className="rounded-3xl px-8 py-12 md:py-14 text-center relative overflow-hidden"
+          style={{ background: "var(--primary)" }}
+        >
+          <div className="absolute top-0 left-0 opacity-15 pointer-events-none">
+            <BotanicalOrnament variant="corner-tl" color="#F0EDDF" size={90} />
+          </div>
+          <div className="absolute bottom-0 right-0 opacity-15 pointer-events-none rotate-180">
+            <BotanicalOrnament variant="corner-tl" color="#F0EDDF" size={90} />
+          </div>
+
+          <div className="relative z-10 max-w-lg mx-auto">
+            <BotanicalOrnament variant="wreath-top" color="#F0EDDF" size={52} className="mx-auto mb-5" />
+            <h2 style={{
+              fontFamily: S.serif,
+              fontSize: "clamp(1.5rem, 3vw, 2.2rem)",
+              fontWeight: 400,
+              color: S.primaryFg,
+              marginBottom: "0.75rem",
+              letterSpacing: "-0.01em",
+              lineHeight: 1.25,
+            }}>
+              Найдите уход, который{" "}
+              <em style={{ fontStyle: "italic", fontWeight: 600 }}>действительно подходит</em>
+            </h2>
+            <p style={{
+              color: "rgba(240,237,223,0.75)",
+              fontSize: "0.9rem",
+              marginBottom: "1.75rem",
+              lineHeight: 1.7,
+              fontWeight: 300,
+            }}>
+              Пройдите короткий личный подбор — KOYASH задаст несколько вопросов
+              и составит ваш ритуал с объяснениями.
+            </p>
             <button
               onClick={onStart}
-              className="transition-all duration-200 hover:opacity-90 active:scale-95"
+              className="transition-all duration-200 hover:opacity-85 active:scale-95"
               style={{
-                background: "var(--primary)",
-                color: "var(--primary-foreground)",
+                background: S.primaryFg,
+                color: S.primary,
                 border: "none",
                 borderRadius: "2rem",
-                padding: "1rem 2.5rem",
-                fontSize: "1rem",
-                fontFamily: "'Lato', sans-serif",
+                padding: "0.9rem 2.2rem",
+                fontSize: "0.95rem",
+                fontFamily: S.sans,
                 cursor: "pointer",
                 fontWeight: 700,
+                letterSpacing: "0.01em",
               }}
             >
-              Начать опрос
+              Подобрать уход
             </button>
           </div>
         </div>
       </section>
 
-      {/* CTA banner */}
-      <section className="mx-auto max-w-6xl px-6 md:px-12 pb-20">
-        <div
-          className="rounded-3xl px-8 py-12 md:py-16 text-center relative overflow-hidden"
-          style={{ background: "var(--primary)" }}
-        >
-          <div className="absolute top-0 left-0 opacity-20">
-            <BotanicalOrnament variant="corner-tl" color="#F0EDDF" size={80} />
-          </div>
-          <div className="absolute bottom-0 right-0 opacity-20 rotate-180">
-            <BotanicalOrnament variant="corner-tl" color="#F0EDDF" size={80} />
-          </div>
-          <div className="relative z-10">
-            <BotanicalOrnament variant="wreath-top" color="#F0EDDF" size={56} className="mx-auto mb-4" />
-            <h2
-              style={{
-                fontFamily: "'Playfair Display', serif",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 600,
-                color: "var(--primary-foreground)",
-                marginBottom: "0.75rem",
-              }}
-            >
-              Ваша кожа ждёт своего ухода
-            </h2>
-            <p style={{ color: "rgba(240,237,223,0.8)", fontSize: "0.95rem", marginBottom: "1.75rem", maxWidth: "460px", margin: "0 auto 1.75rem" }}>
-              Пройдите короткий опрос и получите персональные рекомендации — бесплатно, без регистрации.
-            </p>
-            <button
-              onClick={onStart}
-              className="transition-all duration-200 hover:opacity-90 active:scale-95"
-              style={{
-                background: "var(--primary-foreground)",
-                color: "var(--primary)",
-                border: "none",
-                borderRadius: "2rem",
-                padding: "1rem 2.5rem",
-                fontSize: "1rem",
-                fontFamily: "'Lato', sans-serif",
-                cursor: "pointer",
-                fontWeight: 700,
-              }}
-            >
-              Начать бесплатно
-            </button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
