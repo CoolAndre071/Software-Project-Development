@@ -1,0 +1,134 @@
+# Week 3 Report - KOYASH
+
+## Project
+
+**Project name:** KOYASH
+
+**Short description:** KOYASH is a web service for personalized skincare product selection.
+
+**License:** [MIT License](../../LICENSE)
+
+## Scope Summary
+
+The Week 2 user stories were migrated into the issue-based Product Backlog draft. The historical Week 2 artifact remains unchanged:
+
+- Historical user stories: [reports/week2/user-stories.md](../week2/user-stories.md)
+- Current user-story index: [docs/user-stories.md](../../docs/user-stories.md)
+- Product Backlog plan: [docs/backlog/product-backlog-plan.md](../../docs/backlog/product-backlog-plan.md)
+
+The MVP v1 scope is based on the approved Week 2 customer direction: questionnaire, budget range, personalized recommendation result, explanation text, warm interface, and a clear step-by-step flow.
+
+## Customer Feedback Addressed
+
+- The product keeps the warm, caring, non-marketplace visual direction.
+- Recommendation cards include explanation text instead of marketplace-style selling copy.
+- The questionnaire now includes a budget range step.
+- The result page includes a visible budget label.
+- Registration remains outside MVP v1 and is planned for a later roadmap step.
+
+## Backlog and Sprint Links
+
+- Product Backlog board/view: TBD
+- Current Sprint Backlog board/view: TBD
+- Current Sprint milestone: TBD
+- MVP v1 grouped or filtered view: TBD
+
+## Story Points
+
+- Total Product Backlog size: 66 Story Points.
+- Total current Sprint size: 37 Story Points.
+
+## MVP v1 Scope
+
+Selected MVP v1 user stories:
+
+- `US-01`: Complete skincare questionnaire
+- `US-02`: Choose budget range
+- `US-03`: Receive personalized skincare set
+- `US-04`: See why each product was selected
+- `US-05`: View recommendation result in a clear format
+- `US-09`: Experience a warm and trustworthy interface
+- `US-10`: Follow a clear step-by-step flow
+
+Supporting MVP v1 PBIs:
+
+- `PBI-013`: Add budget range UI and result label
+- `PBI-014`: Improve recommendation explanation mapping
+- `PBI-015`: Verify responsive MVP v1 flow
+- `PBI-016`: Prepare MVP v1 deployment and release evidence
+
+## PBI Structure
+
+PBIs use User Story, Other PBI, Course Task, or Bug Report types. User stories preserve stable `US-xx` IDs. Supporting PBIs use a `PBI-xxx` draft ID until they receive platform issue numbers. Work Status values must be synchronized with the issue tracker. MVP version is tracked with an `mvp-v1`, `mvp-v2`, or `mvp-v3` label or equivalent custom field.
+
+## Roadmap
+
+The roadmap keeps MVP v1 focused on the main recommendation flow, MVP v2 on richer filters and labels, and MVP v3 on returning-user functionality.
+
+- Roadmap: [docs/roadmap.md](../../docs/roadmap.md)
+
+## Verification Evidence
+
+- MVP v1 implementation MR: TBD
+- Acceptance-criteria verification evidence: TBD
+- Delivered MVP v1 deployment or runnable artifact: TBD
+- Root run instructions: [README.md](../../README.md)
+- Public video demonstration under two minutes: TBD
+
+## Product Status
+
+The local product now includes the core flow from landing page to questionnaire, loading state, and recommendation result. The questionnaire includes budget range selection, and the result page displays the selected budget as part of the recommendation context. GitLab issue migration, board setup, release creation, screenshots, and customer review evidence still require platform-side completion.
+
+## Next Steps
+
+- Create GitLab issues from the issue drafts.
+- Create the Sprint milestone and assign MVP v1 PBIs.
+- Create Product Backlog and Sprint Backlog board views.
+- Open reviewed issue-linked MRs for the MVP v1 changes.
+- Deploy MVP v1 and create the SemVer release.
+- Record the public sanitized video demonstration.
+- Conduct the Sprint Review and complete the transcript or notes.
+
+## Contribution Traceability
+
+| Team member | Issues | MRs | Reviews | Meaningful review comment |
+|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | TBD |
+| TBD | TBD | TBD | TBD | TBD |
+
+## Release and Workflow Evidence
+
+- SemVer release mapped to MVP v1: TBD
+- Changelog: [CHANGELOG.md](../../CHANGELOG.md)
+- Process Requirements: TBD - add or link the official course `Process_Requirements.md`
+- Roadmap: [docs/roadmap.md](../../docs/roadmap.md)
+- Definition of Done: [docs/definition-of-done.md](../../docs/definition-of-done.md)
+- User Story issue template: [.gitlab/issue_templates/User Story.md](../../.gitlab/issue_templates/User%20Story.md)
+- Other PBI issue template: [.gitlab/issue_templates/Other PBI.md](../../.gitlab/issue_templates/Other%20PBI.md)
+- Course Task issue template: [.gitlab/issue_templates/Course Task.md](../../.gitlab/issue_templates/Course%20Task.md)
+- Bug Report issue template: [.gitlab/issue_templates/Bug Report.md](../../.gitlab/issue_templates/Bug%20Report.md)
+- Extended MR template: [.gitlab/merge_request_templates/Default.md](../../.gitlab/merge_request_templates/Default.md)
+- Reviewed issue-linked MRs: TBD
+
+## Screenshots
+
+Place final screenshots in `reports/week3/images/` and embed them here before submission:
+
+- Product Backlog view: TBD
+- Sprint Backlog view: TBD
+- Sprint milestone: TBD
+- MVP version field, grouped view, or filtered view: TBD
+- SemVer release: TBD
+- Delivered MVP v1: TBD
+- Example reviewed issue-linked MR: TBD
+
+## Customer Review
+
+- Customer review transcript: [customer-review-transcript.md](customer-review-transcript.md)
+- Customer review summary: [customer-review-summary.md](customer-review-summary.md)
+
+## Reflection and Reports
+
+- Week 3 reflection: [reflection.md](reflection.md)
+- Sprint retrospective: [retrospective.md](retrospective.md)
+- LLM report: TBD

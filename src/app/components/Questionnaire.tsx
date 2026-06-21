@@ -3,6 +3,7 @@ import { BotanicalOrnament } from "./BotanicalOrnament";
 
 export interface QuestionnaireAnswers {
   skinType: string;
+  budgetRange: string;
   ageRange: string;
   concerns: string[];
   morningFeel: string;
@@ -27,6 +28,17 @@ const questions = [
       { value: "oily", label: "Жирная", desc: "Заметно блестит, поры широкие" },
       { value: "combination", label: "Комбинированная", desc: "Жирная Т-зона, более сухие щёки" },
       { value: "sensitive", label: "Чувствительная", desc: "Легко краснеет или реагирует на средства" },
+    ],
+  },
+  {
+    id: "budgetRange",
+    type: "single",
+    narrative: "Хороший уход должен быть комфортным не только для кожи, но и для бюджета. Выберите диапазон, в котором вам спокойно собирать базовый ритуал.",
+    question: "Какой бюджет для вас комфортен?",
+    options: [
+      { value: "low", label: "До 5 000 ₽", desc: "Базовый минимальный уход" },
+      { value: "medium", label: "5 000-12 000 ₽", desc: "Сбалансированный подбор с несколькими активами" },
+      { value: "premium", label: "12 000+ ₽", desc: "Более широкий выбор средств и текстур" },
     ],
   },
   {
@@ -97,6 +109,7 @@ const questions = [
 
 type AnswerMap = {
   skinType: string;
+  budgetRange: string;
   ageRange: string;
   concerns: string[];
   morningFeel: string;
@@ -120,6 +133,7 @@ export function Questionnaire({ onComplete, onBack }: QuestionnaireProps) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<AnswerMap>({
     skinType: "",
+    budgetRange: "",
     ageRange: "",
     concerns: [],
     morningFeel: "",
