@@ -70,7 +70,7 @@ The roadmap keeps MVP v1 focused on the main recommendation flow, MVP v2 on rich
 ## Verification Evidence
 
 - MVP v1 implementation MR: TBD
-- Acceptance-criteria verification evidence: TBD
+- Acceptance-criteria verification evidence: [responsive-verification.md](responsive-verification.md)
 - Delivered MVP v1 deployment or runnable artifact: [KOYASH live deployment](https://koyash.vercel.app)
 - Root run instructions: [README.md](../../README.md)
 - Public video demonstration under two minutes: TBD
@@ -121,6 +121,7 @@ Place final screenshots in `reports/week3/images/` and embed them here before su
 - SemVer release: [KOYASH MVP v1.0.0](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/releases/v1.0.0)
 - Delivered MVP v1: [KOYASH live deployment](https://koyash.vercel.app)
 - Example reviewed issue-linked MR: TBD
+- Responsive MVP v1 verification: [responsive-verification.md](responsive-verification.md)
 
 ## Customer Review
 
