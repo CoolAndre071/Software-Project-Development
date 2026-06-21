@@ -28,10 +28,10 @@ The MVP v1 scope is based on the approved Week 2 customer direction: questionnai
 
 ## Backlog and Sprint Links
 
-- Product Backlog board/view: TBD
-- Current Sprint Backlog board/view: TBD
-- Current Sprint milestone: TBD
-- MVP v1 grouped or filtered view: TBD
+- Product Backlog board/view: see screenshot evidence below.
+- Current Sprint Backlog board/view: see screenshot evidence below.
+- Current Sprint milestone: see screenshot evidence below.
+- MVP v1 grouped or filtered view: see screenshot evidence below.
 
 ## Story Points
 
@@ -116,13 +116,18 @@ The local product now includes the core flow from landing page to questionnaire,
 
 ## Screenshots
 
-Place final screenshots in `reports/week3/images/` and embed them here before submission:
+Screenshot evidence is stored in `reports/week3/images/`.
 
-- Product Backlog view: TBD
-- Sprint Backlog view: TBD
-- Sprint milestone: TBD
-- MVP version field, grouped view, or filtered view: TBD
+- Product Backlog view:
+  ![Product Backlog board](images/product-backlog-board.png)
+- Sprint Backlog view:
+  ![Sprint Backlog board](images/sprint-backlog-board.png)
+- Sprint milestone:
+  ![Sprint 1 milestone](images/sprint-1-milestone.png)
+- MVP version field, grouped view, or filtered view:
+  ![MVP v1 filtered view](images/mvp-v1-filtered-view.png)
 - SemVer release: [KOYASH MVP v1.0.0](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/releases/v1.0.0)
+  ![Release v1.0.0](images/release-v1.0.0.png)
 - Delivered MVP v1: [KOYASH live deployment](https://koyash.vercel.app)
 - Example reviewed issue-linked MR: [!7](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/7)
 - Responsive MVP v1 verification: [responsive-verification.md](responsive-verification.md)
@@ -132,6 +137,7 @@ Place final screenshots in `reports/week3/images/` and embed them here before su
 ## Customer Review
 
 - Customer review transcript: [customer-review-transcript.md](customer-review-transcript.md)
+- Customer review notes: [customer-review-notes.md](customer-review-notes.md)
 - Customer review summary: [customer-review-summary.md](customer-review-summary.md)
 
 ## Reflection and Reports
