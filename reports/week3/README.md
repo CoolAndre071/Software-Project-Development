@@ -69,7 +69,7 @@ The roadmap keeps MVP v1 focused on the main recommendation flow, MVP v2 on rich
 
 ## Verification Evidence
 
-- MVP v1 implementation MR: TBD
+- MVP v1 implementation and evidence MRs: [!2](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/2), [!3](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/3), [!4](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/4), [!5](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/5), [!6](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/6), [!7](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/7), [!8](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/8), [!9](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/9), [!10](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/10)
 - Acceptance-criteria verification evidence: [responsive-verification.md](responsive-verification.md)
 - Recommendation explanation mapping evidence: [docs/recommendation-explanation-mapping.md](../../docs/recommendation-explanation-mapping.md)
 - Ingredient exclusion planning evidence: [docs/ingredient-exclusion-plan.md](../../docs/ingredient-exclusion-plan.md)
@@ -80,15 +80,13 @@ The roadmap keeps MVP v1 focused on the main recommendation flow, MVP v2 on rich
 
 ## Product Status
 
-The local product now includes the core flow from landing page to questionnaire, loading state, and recommendation result. The questionnaire includes budget range selection, and the result page displays the selected budget as part of the recommendation context. GitLab issue migration, board setup, release creation, screenshots, and customer review evidence still require platform-side completion.
+The local product now includes the core flow from landing page to questionnaire, loading state, and recommendation result. The questionnaire includes budget range selection, and the result page displays the selected budget as part of the recommendation context. GitLab issue migration, release creation, and reviewed issue-linked MRs are completed. Board screenshots, video demonstration, and customer review evidence still require final platform-side completion.
 
 ## Next Steps
 
 - Keep GitLab issue links, statuses, and Sprint assignment synchronized.
 - Keep the Sprint milestone assigned to MVP v1 PBIs.
 - Create Product Backlog and Sprint Backlog board views.
-- Open reviewed issue-linked MRs for the MVP v1 changes.
-- Deploy MVP v1 and create the SemVer release.
 - Record the public sanitized video demonstration.
 - Conduct the Sprint Review and complete the transcript or notes.
 
@@ -96,8 +94,11 @@ The local product now includes the core flow from landing page to questionnaire,
 
 | Team member | Issues | MRs | Reviews | Meaningful review comment |
 |---|---|---|---|---|
-| TBD | TBD | TBD | TBD | TBD |
-| TBD | TBD | TBD | TBD | TBD |
+| Alexandra Pokhvalova (Team Lead) | [#13](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/13), [#16](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/16) | [!2](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/2), [!3](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/3), [!4](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/4), [!5](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/5), [!6](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/6) | [!10](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/10) | Reviewed designer evidence for the warm and trustworthy MVP v1 interface. |
+| To-Chi Nian Khong (Frontend) | [#15](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/15) | [!7](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/7) | [!6](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/6) | Reviewed release and deployment evidence for Assignment 3 traceability. |
+| Andrey Gusev (Backend) | [#14](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/14) | [!8](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/8) | [!7](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/7) | Reviewed responsive MVP v1 verification evidence across key viewport sizes. |
+| Grigorii Altukhov (Backend) | [#6](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/6) | [!9](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/9) | [!8](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/8) | Reviewed questionnaire-to-explanation mapping and future backend direction. |
+| Kamil Dudikov (Designer) | [#9](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/9) | [!10](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/10) | [!9](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/9) | Reviewed ingredient exclusion planning as future recommendation-flow evidence. |
 
 ## Release and Workflow Evidence
 
@@ -111,7 +112,7 @@ The local product now includes the core flow from landing page to questionnaire,
 - Course Task issue template: [.gitlab/issue_templates/Course Task.md](../../.gitlab/issue_templates/Course%20Task.md)
 - Bug Report issue template: [.gitlab/issue_templates/Bug Report.md](../../.gitlab/issue_templates/Bug%20Report.md)
 - Extended MR template: [.gitlab/merge_request_templates/Default.md](../../.gitlab/merge_request_templates/Default.md)
-- Reviewed issue-linked MRs: see GitLab MRs linked from Sprint 1 issues.
+- Reviewed issue-linked MRs: [!2](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/2), [!3](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/3), [!4](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/4), [!5](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/5), [!6](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/6), [!7](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/7), [!8](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/8), [!9](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/9), [!10](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/10)
 
 ## Screenshots
 
@@ -123,7 +124,7 @@ Place final screenshots in `reports/week3/images/` and embed them here before su
 - MVP version field, grouped view, or filtered view: TBD
 - SemVer release: [KOYASH MVP v1.0.0](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/releases/v1.0.0)
 - Delivered MVP v1: [KOYASH live deployment](https://koyash.vercel.app)
-- Example reviewed issue-linked MR: TBD
+- Example reviewed issue-linked MR: [!7](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/merge_requests/7)
 - Responsive MVP v1 verification: [responsive-verification.md](responsive-verification.md)
 - Ingredient exclusion plan: [docs/ingredient-exclusion-plan.md](../../docs/ingredient-exclusion-plan.md)
 - Warm interface design review: [design-review-notes.md](design-review-notes.md)
