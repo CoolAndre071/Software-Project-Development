@@ -42,24 +42,24 @@ The MVP v1 scope is based on the approved Week 2 customer direction: questionnai
 
 Selected MVP v1 user stories:
 
-- `US-01`: Complete skincare questionnaire
-- `US-02`: Choose budget range
-- `US-03`: Receive personalized skincare set
-- `US-04`: See why each product was selected
-- `US-05`: View recommendation result in a clear format
-- `US-09`: Experience a warm and trustworthy interface
-- `US-10`: Follow a clear step-by-step flow
+- [`US-01`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/1): Complete skincare questionnaire
+- [`US-02`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/2): Choose budget range
+- [`US-03`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/3): Receive personalized skincare set
+- [`US-04`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/4): See why each product was selected
+- [`US-05`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/5): View recommendation result in a clear format
+- [`US-09`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/9): Experience a warm and trustworthy interface
+- [`US-10`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/10): Follow a clear step-by-step flow
 
 Supporting MVP v1 PBIs:
 
-- `PBI-013`: Add budget range UI and result label
-- `PBI-014`: Improve recommendation explanation mapping
-- `PBI-015`: Verify responsive MVP v1 flow
-- `PBI-016`: Prepare MVP v1 deployment and release evidence
+- [`PBI-013`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/13): Add budget range UI and result label
+- [`PBI-014`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/14): Improve recommendation explanation mapping
+- [`PBI-015`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/15): Verify responsive MVP v1 flow
+- [`PBI-016`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/16): Prepare Assignment 3 repository artifacts
 
 ## PBI Structure
 
-PBIs use User Story, Other PBI, Course Task, or Bug Report types. User stories preserve stable `US-xx` IDs. Supporting PBIs use a `PBI-xxx` draft ID until they receive platform issue numbers. Work Status values must be synchronized with the issue tracker. MVP version is tracked with an `mvp-v1`, `mvp-v2`, or `mvp-v3` label or equivalent custom field.
+PBIs use User Story, Other PBI, Course Task, or Bug Report types. User stories preserve stable `US-xx` IDs. Supporting PBIs use `PBI-xxx` IDs and GitLab issue numbers for traceability. Work Status values must be synchronized with the issue tracker. MVP version is tracked with an `mvp-v1`, `mvp-v2`, or `mvp-v3` label or equivalent custom field.
 
 ## Roadmap
 
@@ -81,8 +81,8 @@ The local product now includes the core flow from landing page to questionnaire,
 
 ## Next Steps
 
-- Create GitLab issues from the issue drafts.
-- Create the Sprint milestone and assign MVP v1 PBIs.
+- Keep GitLab issue links, statuses, and Sprint assignment synchronized.
+- Keep the Sprint milestone assigned to MVP v1 PBIs.
 - Create Product Backlog and Sprint Backlog board views.
 - Open reviewed issue-linked MRs for the MVP v1 changes.
 - Deploy MVP v1 and create the SemVer release.
