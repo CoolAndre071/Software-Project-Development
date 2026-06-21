@@ -72,6 +72,7 @@ The roadmap keeps MVP v1 focused on the main recommendation flow, MVP v2 on rich
 - MVP v1 implementation MR: TBD
 - Acceptance-criteria verification evidence: [responsive-verification.md](responsive-verification.md)
 - Recommendation explanation mapping evidence: [docs/recommendation-explanation-mapping.md](../../docs/recommendation-explanation-mapping.md)
+- Ingredient exclusion planning evidence: [docs/ingredient-exclusion-plan.md](../../docs/ingredient-exclusion-plan.md)
 - Delivered MVP v1 deployment or runnable artifact: [KOYASH live deployment](https://koyash.vercel.app)
 - Root run instructions: [README.md](../../README.md)
 - Public video demonstration under two minutes: TBD
@@ -123,6 +124,7 @@ Place final screenshots in `reports/week3/images/` and embed them here before su
 - Delivered MVP v1: [KOYASH live deployment](https://koyash.vercel.app)
 - Example reviewed issue-linked MR: TBD
 - Responsive MVP v1 verification: [responsive-verification.md](responsive-verification.md)
+- Ingredient exclusion plan: [docs/ingredient-exclusion-plan.md](../../docs/ingredient-exclusion-plan.md)
 
 ## Customer Review
 
