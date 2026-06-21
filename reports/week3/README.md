@@ -76,19 +76,18 @@ The roadmap keeps MVP v1 focused on the main recommendation flow, MVP v2 on rich
 - Warm interface design review evidence: [design-review-notes.md](design-review-notes.md)
 - Delivered MVP v1 deployment or runnable artifact: [KOYASH live deployment](https://koyash.vercel.app)
 - Root run instructions: [README.md](../../README.md)
-- Public video demonstration under two minutes: TBD
+- Public video demonstration under two minutes: [KOYASH MVP v1 video demonstration](https://drive.google.com/file/d/1Z_6GlQcP6RJt8hbHA8sQEvs8jqR54Ea6/view?usp=sharing)
 
 ## Product Status
 
-The local product now includes the core flow from landing page to questionnaire, loading state, and recommendation result. The questionnaire includes budget range selection, and the result page displays the selected budget as part of the recommendation context. GitLab issue migration, release creation, and reviewed issue-linked MRs are completed. Board screenshots, video demonstration, and customer review evidence still require final platform-side completion.
+The local product now includes the core flow from landing page to questionnaire, loading state, and recommendation result. The questionnaire includes budget range selection, and the result page displays the selected budget as part of the recommendation context. GitLab issue migration, release creation, reviewed issue-linked MRs, board screenshots, video demonstration, and customer review evidence are completed.
 
 ## Next Steps
 
 - Keep GitLab issue links, statuses, and Sprint assignment synchronized.
 - Keep the Sprint milestone assigned to MVP v1 PBIs.
-- Create Product Backlog and Sprint Backlog board views.
-- Record the public sanitized video demonstration.
-- Conduct the Sprint Review and complete the transcript or notes.
+- Update final issue statuses after submission review if needed.
+- Keep customer-requested changes in future Product Backlog scope.
 
 ## Contribution Traceability
 
@@ -104,7 +103,7 @@ The local product now includes the core flow from landing page to questionnaire,
 
 - SemVer release mapped to MVP v1: [KOYASH MVP v1.0.0](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/releases/v1.0.0)
 - Changelog: [CHANGELOG.md](../../CHANGELOG.md)
-- Process Requirements: TBD - add or link the official course `Process_Requirements.md`
+- Process Requirements: course-provided reference used from `Assignment3/Process_Requirements.md`
 - Roadmap: [docs/roadmap.md](../../docs/roadmap.md)
 - Definition of Done: [docs/definition-of-done.md](../../docs/definition-of-done.md)
 - User Story issue template: [.gitlab/issue_templates/User Story.md](../../.gitlab/issue_templates/User%20Story.md)
