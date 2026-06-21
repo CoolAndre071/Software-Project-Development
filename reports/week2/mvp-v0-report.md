@@ -8,7 +8,7 @@ The MVP v0 is based on the exported Figma Make frontend project. It includes the
 
 ## Deployment URL
 
-https://koyash-bvqnujjsq-koyash-s-projects.vercel.app
+https://koyash.vercel.app
 
 ## Public video demonstration
 
@@ -49,7 +49,7 @@ Local setup instructions are available in the root README.md:
 
 Open the deployed MVP v0 URL:
 
-https://koyash-bvqnujjsq-koyash-s-projects.vercel.app
+https://koyash.vercel.app
 
 No login is required.
 
