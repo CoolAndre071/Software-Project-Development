@@ -131,4 +131,4 @@ Place final screenshots in `reports/week3/images/` and embed them here before su
 
 - Week 3 reflection: [reflection.md](reflection.md)
 - Sprint retrospective: [retrospective.md](retrospective.md)
-- LLM report: TBD
+- LLM report: [reports/week3/llm-report.md](llm-report.md)

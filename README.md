@@ -4,7 +4,7 @@ KOYASH is a web service for personalized skincare product selection. The product
 
 ## MVP v1 Access
 
-- Current deployment: https://koyash-bvqnujjsq-koyash-s-projects.vercel.app
+- Current deployment: https://koyash.vercel.app
 - No login is required.
 - After the final MVP v1 deployment is published, update this section with the final production URL if it changes.
 
