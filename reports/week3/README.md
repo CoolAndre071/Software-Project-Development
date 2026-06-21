@@ -71,6 +71,7 @@ The roadmap keeps MVP v1 focused on the main recommendation flow, MVP v2 on rich
 
 - MVP v1 implementation MR: TBD
 - Acceptance-criteria verification evidence: [responsive-verification.md](responsive-verification.md)
+- Recommendation explanation mapping evidence: [docs/recommendation-explanation-mapping.md](../../docs/recommendation-explanation-mapping.md)
 - Delivered MVP v1 deployment or runnable artifact: [KOYASH live deployment](https://koyash.vercel.app)
 - Root run instructions: [README.md](../../README.md)
 - Public video demonstration under two minutes: TBD
@@ -108,7 +109,7 @@ The local product now includes the core flow from landing page to questionnaire,
 - Course Task issue template: [.gitlab/issue_templates/Course Task.md](../../.gitlab/issue_templates/Course%20Task.md)
 - Bug Report issue template: [.gitlab/issue_templates/Bug Report.md](../../.gitlab/issue_templates/Bug%20Report.md)
 - Extended MR template: [.gitlab/merge_request_templates/Default.md](../../.gitlab/merge_request_templates/Default.md)
-- Reviewed issue-linked MRs: TBD
+- Reviewed issue-linked MRs: see GitLab MRs linked from Sprint 1 issues.
 
 ## Screenshots
 
