@@ -71,7 +71,7 @@ The roadmap keeps MVP v1 focused on the main recommendation flow, MVP v2 on rich
 
 - MVP v1 implementation MR: TBD
 - Acceptance-criteria verification evidence: TBD
-- Delivered MVP v1 deployment or runnable artifact: TBD
+- Delivered MVP v1 deployment or runnable artifact: [KOYASH live deployment](https://koyash.vercel.app)
 - Root run instructions: [README.md](../../README.md)
 - Public video demonstration under two minutes: TBD
 
@@ -98,7 +98,7 @@ The local product now includes the core flow from landing page to questionnaire,
 
 ## Release and Workflow Evidence
 
-- SemVer release mapped to MVP v1: TBD
+- SemVer release mapped to MVP v1: [KOYASH MVP v1.0.0](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/releases/v1.0.0)
 - Changelog: [CHANGELOG.md](../../CHANGELOG.md)
 - Process Requirements: TBD - add or link the official course `Process_Requirements.md`
 - Roadmap: [docs/roadmap.md](../../docs/roadmap.md)
@@ -118,8 +118,8 @@ Place final screenshots in `reports/week3/images/` and embed them here before su
 - Sprint Backlog view: TBD
 - Sprint milestone: TBD
 - MVP version field, grouped view, or filtered view: TBD
-- SemVer release: TBD
-- Delivered MVP v1: TBD
+- SemVer release: [KOYASH MVP v1.0.0](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/releases/v1.0.0)
+- Delivered MVP v1: [KOYASH live deployment](https://koyash.vercel.app)
 - Example reviewed issue-linked MR: TBD
 
 ## Customer Review
