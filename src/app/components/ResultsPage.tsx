@@ -227,6 +227,13 @@ export function ResultsPage({ answers, onRestart }: ResultsPageProps) {
     combination: "Комбинированная", sensitive: "Чувствительная",
   };
 
+  const budgetLabels: Record<string, string> = {
+    low: "До 5 000 ₽",
+    medium: "5 000-12 000 ₽",
+    premium: "12 000+ ₽",
+  };
+  const budgetLabel = budgetLabels[answers.budgetRange] || answers.budgetRange;
+
   return (
     <div className="min-h-screen" style={{ background: "var(--background)", fontFamily: S.sans, color: S.fg }}>
 
@@ -293,6 +300,11 @@ export function ResultsPage({ answers, onRestart }: ResultsPageProps) {
             <span className="rounded-full px-3 py-0.5" style={{ background: "rgba(168,196,212,0.3)", color: "#1E3D4E", fontSize: "0.75rem", fontWeight: 600, border: "1px solid rgba(168,196,212,0.4)" }}>
               {skinTypeLabels[answers.skinType] || answers.skinType}
             </span>
+            {budgetLabel && (
+              <span className="rounded-full px-3 py-0.5" style={{ background: "rgba(216,189,194,0.35)", color: "#6B3A2A", fontSize: "0.75rem", fontWeight: 600, border: "1px solid rgba(216,189,194,0.45)" }}>
+                {budgetLabel}
+              </span>
+            )}
             {answers.concerns.slice(0, 3).map((c) => (
               <span key={c} className="rounded-full px-3 py-0.5" style={{ background: "rgba(143,168,130,0.22)", color: "#1A3309", fontSize: "0.75rem", border: "1px solid rgba(143,168,130,0.3)" }}>
                 {concernLabel[c] ?? c}
@@ -438,7 +450,7 @@ export function ResultsPage({ answers, onRestart }: ResultsPageProps) {
 
                 {/* Labels */}
                 <div className="flex flex-wrap gap-1.5 pt-1" style={{ borderTop: "1px solid rgba(58,31,15,0.06)" }}>
-                  {rec.labels.map((l) => (
+                  {[...rec.labels, budgetLabel].filter(Boolean).map((l) => (
                     <span
                       key={l}
                       style={{
