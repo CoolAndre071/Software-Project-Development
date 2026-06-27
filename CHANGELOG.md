@@ -2,6 +2,19 @@
 
 All notable changes to KOYASH are documented in this file. The project follows Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- Added the customer-approved KOYASH logo asset for the updated product flow.
+
+### Changed
+
+- Reworked the landing-to-questionnaire experience with the approved visual direction.
+- Replaced the previous form-style questionnaire with a warmer chat-style flow.
+- Refreshed the recommendation result page while preserving budget-range output.
+- Updated typography to match the approved design direction.
+
 ## [1.0.0] - 2026-06-21
 
 ### Added

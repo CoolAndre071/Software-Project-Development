@@ -22,8 +22,8 @@ interface RecommendationCard {
 }
 
 const S = {
-  serif: "'Playfair Display', serif" as const,
-  sans: "'Lato', sans-serif" as const,
+  serif: "'Cormorant Garamond', serif" as const,
+  sans: "'Inter', sans-serif" as const,
   fg: "var(--foreground)" as const,
   muted: "var(--muted-foreground)" as const,
   primary: "var(--primary)" as const,
@@ -221,18 +221,20 @@ const concernLabel: Record<string, string> = {
 
 export function ResultsPage({ answers, onRestart }: ResultsPageProps) {
   const recommendations = buildRecommendations(answers);
+  const budgetLabels: Record<string, string> = {
+    low: "до 1 000 ₽",
+    medium: "1 000–2 500 ₽",
+    high: "2 500–5 000 ₽",
+    premium: "премиальный бюджет",
+    any: "бюджет не главное",
+    unsure: "бюджет пока не выбран",
+  };
+  const budgetLabel = budgetLabels[answers.budgetRange] || answers.budgetRange;
 
   const skinTypeLabels: Record<string, string> = {
     normal: "Нормальная", dry: "Сухая", oily: "Жирная",
     combination: "Комбинированная", sensitive: "Чувствительная",
   };
-
-  const budgetLabels: Record<string, string> = {
-    low: "До 5 000 ₽",
-    medium: "5 000-12 000 ₽",
-    premium: "12 000+ ₽",
-  };
-  const budgetLabel = budgetLabels[answers.budgetRange] || answers.budgetRange;
 
   return (
     <div className="min-h-screen" style={{ background: "var(--background)", fontFamily: S.sans, color: S.fg }}>
@@ -300,16 +302,16 @@ export function ResultsPage({ answers, onRestart }: ResultsPageProps) {
             <span className="rounded-full px-3 py-0.5" style={{ background: "rgba(168,196,212,0.3)", color: "#1E3D4E", fontSize: "0.75rem", fontWeight: 600, border: "1px solid rgba(168,196,212,0.4)" }}>
               {skinTypeLabels[answers.skinType] || answers.skinType}
             </span>
-            {budgetLabel && (
-              <span className="rounded-full px-3 py-0.5" style={{ background: "rgba(216,189,194,0.35)", color: "#6B3A2A", fontSize: "0.75rem", fontWeight: 600, border: "1px solid rgba(216,189,194,0.45)" }}>
-                {budgetLabel}
-              </span>
-            )}
             {answers.concerns.slice(0, 3).map((c) => (
               <span key={c} className="rounded-full px-3 py-0.5" style={{ background: "rgba(143,168,130,0.22)", color: "#1A3309", fontSize: "0.75rem", border: "1px solid rgba(143,168,130,0.3)" }}>
                 {concernLabel[c] ?? c}
               </span>
             ))}
+            {budgetLabel && (
+              <span className="rounded-full px-3 py-0.5" style={{ background: "rgba(216,189,194,0.3)", color: "#6B3A2A", fontSize: "0.75rem", border: "1px solid rgba(216,189,194,0.5)" }}>
+                {budgetLabel}
+              </span>
+            )}
           </div>
         </motion.div>
 

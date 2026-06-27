@@ -89,8 +89,8 @@ const features = [
 ];
 
 const S = {
-  serif: "'Playfair Display', serif" as const,
-  sans: "'Lato', sans-serif" as const,
+  serif: "'Cormorant Garamond', serif" as const,
+  sans: "'Inter', sans-serif" as const,
   fg: "var(--foreground)" as const,
   muted: "var(--muted-foreground)" as const,
   primary: "var(--primary)" as const,
