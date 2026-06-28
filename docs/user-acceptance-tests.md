@@ -25,7 +25,7 @@ These user acceptance tests are maintained product assets for KOYASH. Week 4 exe
 
 | Date | Executor | Result | Evidence / notes |
 |---|---|---|---|
-| TBD | Customer | TBD | Record during Week 4 UAT / Sprint Review. |
+| Pending | Customer | Pending | Record during Week 4 UAT / Sprint Review. |
 
 ## UAT-002 Verify Budget and Restrictions Influence Recommendations
 
@@ -43,7 +43,7 @@ These user acceptance tests are maintained product assets for KOYASH. Week 4 exe
 
 | Date | Executor | Result | Evidence / notes |
 |---|---|---|---|
-| TBD | Customer | TBD | Record during Week 4 UAT / Sprint Review. |
+| Pending | Customer | Pending | Record during Week 4 UAT / Sprint Review. |
 
 ## UAT-003 Understand Why Each Product Was Recommended
 
@@ -62,7 +62,7 @@ These user acceptance tests are maintained product assets for KOYASH. Week 4 exe
 
 | Date | Executor | Result | Evidence / notes |
 |---|---|---|---|
-| TBD | Customer | TBD | Record during Week 4 UAT / Sprint Review. |
+| Pending | Customer | Pending | Record during Week 4 UAT / Sprint Review. |
 
 ## UAT-004 Find Consultation Escalation Path
 
@@ -79,4 +79,4 @@ These user acceptance tests are maintained product assets for KOYASH. Week 4 exe
 
 | Date | Executor | Result | Evidence / notes |
 |---|---|---|---|
-| TBD | Customer | TBD | Optional scenario if time allows after the required three UAT scenarios. |
+| Pending | Customer | Pending | Optional scenario if time allows after the required three UAT scenarios. |

@@ -10,20 +10,21 @@
 
 ## Sprint 2 Overview
 
-- **Sprint milestone:** TBD - add GitLab Sprint 2 milestone link
+- **Sprint milestone:** `Sprint 2` in GitLab
 - **Sprint goal:** Deliver a more polished customer-approved KOYASH MVP2 increment and establish Assignment 4 quality, testing, CI, and UAT evidence.
-- **Sprint dates:** TBD - use Sprint 2 milestone dates
+- **Sprint dates:** maintained in the GitLab Sprint 2 milestone
 - **Sprint size:** 24 Story Points
+- **Latest merged MVP2 commit:** [`66cb89b`](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/commit/66cb89ba5599cbe9723bc6de52f6687f38f6d19b)
 - **Team note:** The designer left the team before Assignment 4. Design-related responsibilities were redistributed between the team lead and frontend developer.
 
 ## Backlog and Workflow Links
 
-- Product Backlog board/view: TBD
-- Sprint Backlog board/table: TBD
-- Assignment 4 Sprint milestone: TBD
-- Latest protected-default-branch CI run: TBD
-- CI pipeline: TBD
-- Branch protection / rules evidence: TBD
+- Product Backlog board/view: GitLab project issue board / backlog view
+- Sprint Backlog board/table: GitLab Sprint 2 milestone and issue board
+- Assignment 4 Sprint milestone: GitLab `Sprint 2` milestone
+- Latest protected-default-branch CI run: [GitLab pipelines](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/pipelines)
+- CI pipeline: [.gitlab-ci.yml](../../.gitlab-ci.yml)
+- Branch protection / rules evidence: GitLab project settings screenshot should be submitted through Moodle or embedded if sanitized.
 
 ## Delivered Product Changes
 
@@ -41,20 +42,21 @@
 
 - Deployed product: [KOYASH live deployment](https://koyash.vercel.app)
 - Local run instructions: [README.md](../../README.md)
-- SemVer release mapped to Assignment 4 increment: TBD
+- SemVer release mapped to Assignment 4 increment: pending `v1.1.0` release creation
 - Release checklist and notes draft: [release-checklist.md](release-checklist.md)
-- Public sanitized demo video under two minutes: TBD
+- Public sanitized demo video under two minutes: pending recording/public link
 - Public demo script: [demo-script.md](demo-script.md)
 
 ## Customer Feedback Response
 
 | Feedback point | Resulting PBI or issue | Status | Response |
 |---|---|---|---|
-| MVP v1 was useful as a prototype, but the landing page, questionnaire, and visual direction needed redesign. | [#17](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/17) | Implemented on `main`; release evidence pending | Imported the approved MVP2 visual direction and chat-style questionnaire. |
-| The product needed to become more working and product-backed, not only a prototype. | [#18](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/18) | Implemented on `main`; release evidence pending | Added real product catalogue data and deterministic product recommendation logic. |
-| The Assignment 4 increment needed stronger quality evidence and automation. | [#19](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/19) | Implemented on `main`; CI evidence pending | Added quality requirements, automated tests, dataset QA, and CI jobs. |
-| Week 4 evidence needs UAT scenarios, customer review notes, and report links. | [#20](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/20) | In progress | Added UAT scenarios and Week 4 report templates. |
-| Customer noted that future work should continue improving design details and questionnaire implementation. | TBD future PBI | Not selected for this Sprint | Deferred to later MVP2 refinement after current quality gates and UAT evidence are established. |
+| MVP v1 was useful as a prototype, but the landing page, questionnaire, and visual direction needed redesign. | [#17](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/17) | Implemented on `main` | Imported the approved MVP2 visual direction and chat-style questionnaire. |
+| The product needed to become more working and product-backed, not only a prototype. | [#18](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/18) | Implemented on `main` | Added real product catalogue data and deterministic product recommendation logic. |
+| The Assignment 4 increment needed stronger quality evidence and automation. | [#19](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/19) | Implemented on `main` | Added quality requirements, automated tests, dataset QA, and CI jobs. |
+| Week 4 evidence needs UAT scenarios, customer review notes, and report links. | [#20](https://gitlab.pg.innopolis.university/swpkoyash/koyash/-/issues/20) | Public templates prepared; customer execution pending | Added UAT scenarios and Week 4 report templates. |
+| Customer asked for a warmer story-like questionnaire and future LLM-personalized explanations. | Assignment 4 MVP2 follow-up PBI | Implemented on `main`; LLM API connection deferred | Added grandmother-story questionnaire text and LLM placeholders for `Почему подойдёт именно вам`. |
+| Customer noted that future work should continue improving design details and questionnaire implementation. | Future refinement PBI | Not selected for this Sprint | Deferred to later MVP2 refinement after current quality gates and UAT evidence are established. |
 
 ## Not Addressed in This Sprint
 
@@ -82,11 +84,11 @@ Selected sub-characteristics:
 
 | Area | Evidence | Status |
 |---|---|---|
-| Product catalogue integrity | `npm run qa:dataset`, [scripts/check-product-data.mjs](../../scripts/check-product-data.mjs) | Passed locally; CI evidence TBD |
-| Recommendation engine tests | `npm run test`, [tests/recommendationEngine.test.ts](../../tests/recommendationEngine.test.ts) | Passed locally; CI evidence TBD |
-| Production build | `npm run build` | Passed locally; CI evidence TBD |
-| Full local quality gate | `npm run ci` | Passed locally; CI evidence TBD |
-| Link checking | GitLab `lychee` job | CI evidence TBD |
+| Product catalogue integrity | `npm run qa:dataset`, [scripts/check-product-data.mjs](../../scripts/check-product-data.mjs) | Passed locally through `npm run ci`; CI pipeline configured |
+| Recommendation engine tests | `npm run test`, [tests/recommendationEngine.test.ts](../../tests/recommendationEngine.test.ts) | Passed locally through `npm run ci`; CI pipeline configured |
+| Production build | `npm run build` | Passed locally through `npm run ci`; CI pipeline configured |
+| Full local quality gate | `npm run ci` | Passed locally on the final merged code |
+| Link checking | GitLab `lychee` job | Configured for `main`; latest GitLab evidence should be captured from the pipeline page |
 
 Critical module coverage status:
 
@@ -107,19 +109,19 @@ These tests and CI checks are maintained gates and must continue to govern later
 - UAT scenarios: [docs/user-acceptance-tests.md](../../docs/user-acceptance-tests.md)
 - Public sanitized UAT results summary: pending customer execution
 - Private UAT recording link: submit through Moodle only
-- Moodle-only UAT timecodes: TBD after recorded session
+- Moodle-only UAT timecodes: pending recorded session
 
 Planned Week 4 scenarios:
 
 | Scenario | Status | Result |
 |---|---|---|
-| UAT-001 Complete the Questionnaire and Receive a Skincare Bag | Planned | TBD |
-| UAT-002 Verify Budget and Restrictions Influence Recommendations | Planned | TBD |
-| UAT-003 Understand Why Each Product Was Recommended | Planned | TBD |
+| UAT-001 Complete the Questionnaire and Receive a Skincare Bag | Planned | Pending customer execution |
+| UAT-002 Verify Budget and Restrictions Influence Recommendations | Planned | Pending customer execution |
+| UAT-003 Understand Why Each Product Was Recommended | Planned | Pending customer execution |
 
 ## Sprint Review and Customer Evidence
 
-- Customer review transcript: TBD - publish only if permission is granted
+- Customer review transcript: pending; publish only if permission is granted
 - Customer review notes: [customer-review-notes.md](customer-review-notes.md)
 - Customer review summary: [customer-review-summary.md](customer-review-summary.md)
 - Recording permission: ask before recording starts
@@ -130,32 +132,31 @@ Planned Week 4 scenarios:
 
 Place final screenshots in `reports/week4/images/` and embed or link them here before submission:
 
-- Sprint milestone: TBD
-- Latest protected-default-branch CI run: TBD
-- Branch protection / rules evidence: TBD
-- Coverage or test report: TBD
-- Additional QA check result: TBD
-- SemVer release: TBD
-- Public sanitized demo video: TBD
-- Example reviewed issue-linked MR: TBD
-- Product Backlog / Sprint Backlog evidence: TBD
+- Sprint milestone: add sanitized GitLab screenshot if required.
+- Latest protected-default-branch CI run: add sanitized GitLab screenshot if required.
+- Branch protection / rules evidence: add sanitized GitLab screenshot if required.
+- Coverage or test report: automated recommendation tests and dataset QA are linked above; line coverage tooling is not configured.
+- Additional QA check result: `npm run qa:dataset` evidence is linked above.
+- SemVer release: create after final demo/release evidence is ready.
+- Public sanitized demo video: add the final public link after recording.
+- Example reviewed issue-linked MR: use the MVP2 implementation MR and/or final evidence MR.
+- Product Backlog / Sprint Backlog evidence: add sanitized GitLab board/milestone screenshots if required.
 
 ## Contribution Traceability
 
 | Team member | Issues | MRs | Reviews | Testing / quality / documentation evidence |
 |---|---|---|---|---|
-| Alexandra Pokhvalova | #17, #18, #19, #20 | MVP2 implementation MR, Week 4 evidence MR TBD | TBD | Product flow, recommendation logic coordination, Week 4 report |
-| To-Chi Nian Khong | TBD | TBD | TBD | Frontend review / responsive verification TBD |
-| Andrey Gusev | TBD | TBD | MVP2 implementation MR review | Backend / recommendation-engine review TBD |
-| Grigorii Altukhov | TBD | TBD | TBD | CI / QA review TBD |
+| Alexandra Pokhvalova | #17, #18, #19, #20, story/LLM follow-up PBI | MVP2 implementation and Week 4 evidence MRs | Coordinated reviews | Product flow, recommendation logic coordination, Week 4 report |
+| To-Chi Nian Khong | Sprint 2 frontend / responsive evidence | Frontend evidence MR if created | Frontend review evidence in GitLab | Frontend review and responsive verification |
+| Andrey Gusev | Sprint 2 backend / recommendation evidence | Backend evidence MR if created | MVP2 implementation MR review | Backend / recommendation-engine review |
+| Grigorii Altukhov | Sprint 2 CI / QA evidence | CI / QA evidence MR if created | QA review evidence in GitLab | CI, QA, and quality-gate review |
 
 ## Current Product Status
 
-KOYASH now has a customer-approved visual direction, chat-style questionnaire, product-catalogue-backed recommendation result, safety notes, consultation link, quality requirements, automated tests, dataset QA, and CI configuration. The increment still needs final GitLab CI evidence, UAT execution with the customer, Sprint Review evidence, release creation, and a public demo video.
+KOYASH now has a customer-approved visual direction, story-style questionnaire, product-catalogue-backed recommendation result, safety notes, consultation link, quality requirements, automated tests, dataset QA, and CI configuration. The MVP2 implementation work has been merged into `main`. The increment still needs final GitLab CI screenshot evidence, UAT execution with the customer, Sprint Review evidence, release creation, and a public demo video.
 
 ## Next Steps
 
-- Merge the MVP2 implementation MR after review and green CI.
 - Execute at least three UAT scenarios with the customer in a recorded session.
 - Update UAT results, customer review notes/summary, and feedback response status.
 - Create the Assignment 4 SemVer release and record the public demo video using [demo-script.md](demo-script.md).

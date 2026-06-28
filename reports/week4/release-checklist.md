@@ -12,8 +12,8 @@ This checklist prepares the KOYASH Assignment 4 SemVer release. The release must
 
 ## Before Creating the Release
 
-- Merge the MVP2 implementation MR into `main`.
-- Merge the Week 4 UAT/report evidence MR into `main`.
+- MVP2 implementation MR is merged into `main`.
+- Merge any remaining Week 4 UAT/report evidence MR into `main`.
 - Merge any final release/demo evidence MR into `main`.
 - Ensure the latest protected-default-branch CI pipeline passes.
 - Update `CHANGELOG.md` by moving current `[Unreleased]` entries into a dated `v1.1.0` section.
@@ -45,20 +45,20 @@ Assignment 4 / Sprint 2 release for KOYASH.
 - `npm run test`
 - `npm run build`
 - `npm run ci`
-- GitLab CI pipeline: TBD
+- GitLab CI pipeline: add latest protected-default-branch pipeline link
 
 ## Traceability
 
-- Sprint 2 milestone: TBD
-- Issues: #17, #18, #19, #20
+- Sprint 2 milestone: GitLab `Sprint 2`
+- Issues: #17, #18, #19, #20, story/LLM follow-up PBI
 - Week 4 report: `reports/week4/README.md`
 - UAT scenarios: `docs/user-acceptance-tests.md`
-- Public demo video: TBD
+- Public demo video: pending public link
 
 ## Release Assets
 
 - Live deployment: https://koyash.vercel.app
-- Public sanitized demo video: TBD
+- Public sanitized demo video: pending public link
 ```
 
 ## After Creating the Release

@@ -4,26 +4,28 @@ These notes should be completed after the Week 4 UAT / Sprint Review session if 
 
 ## Recording and Publication Permission
 
-- Recording permission requested before session: TBD
-- Recording permission granted: TBD
-- Public sanitized transcript permission: TBD
-- Private instructor-sharing permission: TBD
+- Recording permission requested before session: pending
+- Recording permission granted: pending
+- Public sanitized transcript permission: pending
+- Private instructor-sharing permission: pending
 
 ## Chronological Notes
 
 | Time | Topic | Notes |
 |---|---|---|
-| TBD | Sprint Goal reviewed | TBD |
-| TBD | Delivered MVP2 increment shown | TBD |
-| TBD | UAT-001 execution | TBD |
-| TBD | UAT-002 execution | TBD |
-| TBD | UAT-003 execution | TBD |
-| TBD | Quality evidence discussed | TBD |
-| TBD | Customer feedback | TBD |
-| TBD | Follow-up PBIs / decisions | TBD |
+| Pending | Sprint Goal reviewed | Record during customer UAT / Sprint Review. |
+| Pending | Delivered MVP2 increment shown | Record during customer UAT / Sprint Review. |
+| Pending | UAT-001 execution | Record customer result and notes. |
+| Pending | UAT-002 execution | Record customer result and notes. |
+| Pending | UAT-003 execution | Record customer result and notes. |
+| Pending | Quality evidence discussed | Record CI, QRT, dataset QA, and build evidence discussed. |
+| Pending | Customer feedback | Record requested changes and approvals. |
+| Pending | Follow-up PBIs / decisions | Link new PBIs created after the session. |
 
 ## Action Items
 
 | Action item | Owner | Linked issue | Status |
 |---|---|---|---|
-| TBD | TBD | TBD | TBD |
+| Execute UAT scenarios with the customer. | Team lead | UAT scenarios document | Pending |
+| Add private recording link and timecodes to the Moodle PDF only. | Team lead | Moodle submission | Pending |
+| Convert customer feedback into follow-up PBIs if needed. | Team | Product Backlog | Pending |
