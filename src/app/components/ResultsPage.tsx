@@ -42,6 +42,7 @@ const concernLabels: Record<string, string> = {
   redness: "покраснение",
   pores: "поры",
   dullness: "тусклость",
+  balance: "поддержание баланса",
 };
 
 const budgetLabels: Record<string, string> = {
@@ -70,6 +71,8 @@ const rolePalette: Record<RecommendationRole, { color: string; bg: string }> = {
   treatment: { color: "#612A3B", bg: "rgba(216,189,194,0.28)" },
   recovery: { color: "#2D5016", bg: "rgba(45,80,22,0.12)" },
 };
+
+const LLM_REASON_PLACEHOLDER_TEXT = "тут будет текст от LLM";
 
 function formatRub(value: number): string {
   return `${new Intl.NumberFormat("ru-RU").format(value)} ₽`;
@@ -157,8 +160,10 @@ function ProductCard({ item, index }: { item: RecommendedProduct; index: number 
           className="mt-4 rounded-2xl px-4 py-3"
           style={{ background: palette.bg, color: palette.color }}
         >
-          <strong style={{ fontSize: "0.82rem" }}>Почему подходит: </strong>
-          <span style={{ fontSize: "0.82rem", lineHeight: 1.65 }}>{item.reason}</span>
+          <strong style={{ fontSize: "0.82rem" }}>Почему подойдёт именно вам: </strong>
+          <span style={{ fontSize: "0.82rem", lineHeight: 1.65 }}>
+            {LLM_REASON_PLACEHOLDER_TEXT}
+          </span>
         </div>
 
         <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -245,7 +250,16 @@ function ProductCard({ item, index }: { item: RecommendedProduct; index: number 
             <span
               key={label}
               className="rounded-full px-3 py-1"
-              style={{ background: palette.bg, color: palette.color, fontSize: "0.72rem", fontWeight: 600 }}
+              style={{
+                background: palette.bg,
+                color: palette.color,
+                fontSize: "0.72rem",
+                fontWeight: 600,
+                lineHeight: 1.35,
+                maxWidth: "100%",
+                overflowWrap: "anywhere",
+                whiteSpace: "normal",
+              }}
             >
               {label}
             </span>

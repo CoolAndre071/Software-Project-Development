@@ -16,7 +16,11 @@ The source Excel file itself remains a local customer-provided asset and should 
 
 ## MVP Rule
 
-The MVP recommendation flow does not use an LLM. It uses deterministic filtering and scoring over the product catalogue.
+The MVP recommendation flow does not use an LLM for product selection. It uses deterministic filtering and scoring over the product catalogue.
+
+The result-card explanation layer now has an LLM-ready placeholder for the field `Почему подойдёт именно вам`. Until the approved LLM provider and prompt are connected, the UI displays `тут будет текст от LLM` and keeps deterministic fallback explanation data available internally.
+
+- LLM placeholder guide: [llm-explanation-integration.md](llm-explanation-integration.md)
 
 ## Inputs Used
 
@@ -60,7 +64,7 @@ The result page presents a skincare bag of real products with:
 - category;
 - price;
 - product link when available;
-- explanation of why it fits;
+- personalized explanation of why it fits the current user;
 - usage guidance;
 - active components from the dataset;
 - labels;

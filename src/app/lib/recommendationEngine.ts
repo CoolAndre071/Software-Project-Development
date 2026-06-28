@@ -1,5 +1,6 @@
 import { koyashProducts, type BudgetSegment, type KoyashProduct } from "../data/koyashProducts";
 import type { QuestionnaireAnswers } from "../components/Questionnaire";
+import { buildPersonalizedExplanationPlaceholder } from "./personalizedExplanation";
 
 export const CONSULTATION_URL = "https://calink.ru/dianaminn";
 
@@ -16,6 +17,8 @@ export interface RecommendedProduct {
   role: RecommendationRole;
   roleTitle: string;
   reason: string;
+  explanationSource: "rule-based-placeholder" | "llm";
+  llmPromptPlaceholder: string;
   usage: string;
   labels: string[];
   warnings: string[];
@@ -257,7 +260,7 @@ function labelsFor(product: KoyashProduct, role: RecommendationRole): string[] {
   const labels = [ROLE_TITLE[role], product.segment === "low" ? "бюджетный" : product.segment === "medium" ? "средний бюджет" : "высокий бюджет"];
   if (product.vegan === true) labels.push("vegan");
   if (product.crueltyFree === true) labels.push("cruelty-free");
-  if (product.pH) labels.push(`pH: ${product.pH.length > 16 ? `${product.pH.slice(0, 13)}…` : product.pH}`);
+  if (product.pH) labels.push(`pH: ${product.pH}`);
   return labels;
 }
 
@@ -293,11 +296,20 @@ export function buildRecommendationPlan(answers: QuestionnaireAnswers): Recommen
     if (!product) continue;
 
     selectedIds.add(product.id);
+    const fallbackReason = reasonFor(product, answers, role);
+    const explanation = buildPersonalizedExplanationPlaceholder({
+      answers,
+      product,
+      roleTitle: ROLE_TITLE[role],
+      fallbackReason,
+    });
     selected.push({
       product,
       role,
       roleTitle: ROLE_TITLE[role],
-      reason: reasonFor(product, answers, role),
+      reason: explanation.text,
+      explanationSource: explanation.source,
+      llmPromptPlaceholder: explanation.promptPreview,
       usage: ROLE_USAGE[role],
       labels: labelsFor(product, role),
       warnings: warningsFor(product, answers),
@@ -314,11 +326,20 @@ export function buildRecommendationPlan(answers: QuestionnaireAnswers): Recommen
     if (selected.length >= maxProducts) break;
     const role = roleFor(product);
     selectedIds.add(product.id);
+    const fallbackReason = reasonFor(product, answers, role);
+    const explanation = buildPersonalizedExplanationPlaceholder({
+      answers,
+      product,
+      roleTitle: ROLE_TITLE[role],
+      fallbackReason,
+    });
     selected.push({
       product,
       role,
       roleTitle: ROLE_TITLE[role],
-      reason: reasonFor(product, answers, role),
+      reason: explanation.text,
+      explanationSource: explanation.source,
+      llmPromptPlaceholder: explanation.promptPreview,
       usage: ROLE_USAGE[role],
       labels: labelsFor(product, role),
       warnings: warningsFor(product, answers),

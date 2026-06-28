@@ -5,7 +5,7 @@ stages:
 
 node_quality:
   stage: quality
-  image: node:20
+  image: public.ecr.aws/docker/library/node:20
   script:
     - npm ci
     - npm run qa:dataset
@@ -20,7 +20,7 @@ node_quality:
 
 vite_build:
   stage: build
-  image: node:20
+  image: public.ecr.aws/docker/library/node:20
   script:
     - npm ci
     - npm run build
@@ -30,7 +30,7 @@ vite_build:
 lychee:
   stage: test
   image:
-    name: lycheeverse/lychee:latest
+    name: ghcr.io/lycheeverse/lychee:latest
     entrypoint: [""]
   script:
     - lychee --config lychee.toml .
