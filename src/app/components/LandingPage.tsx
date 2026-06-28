@@ -1,5 +1,6 @@
 import { BotanicalOrnament } from "./BotanicalOrnament";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { KoyashLogo } from "./KoyashLogo";
 
 interface LandingPageProps {
   onStart: () => void;
@@ -146,9 +147,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
         className="flex items-center justify-between px-6 py-4 md:px-14"
         style={{ borderBottom: "1px solid rgba(58,31,15,0.08)" }}
       >
-        <span style={{ fontFamily: S.serif, fontWeight: 600, fontSize: "1.45rem", letterSpacing: "0.04em" }}>
-          KOYASH
-        </span>
+        <KoyashLogo height={44} />
         <Btn onClick={onStart} variant="primary" size="sm">
           Подобрать уход
         </Btn>

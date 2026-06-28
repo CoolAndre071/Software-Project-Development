@@ -9,6 +9,11 @@ export interface QuestionnaireAnswers {
   morningFeel: string;
   lifestyle: string;
   stress: string;
+  routinePreference: string;
+  restrictions: string[];
+  texturePreference: string;
+  experienceLevel: string;
+  valuePreference: string;
 }
 
 interface QuestionnaireProps {
@@ -90,6 +95,23 @@ const stages: Stage[] = [
       ],
     },
   },
+  // 4 — Age range
+  {
+    lines: [
+      "Ещё один спокойный вопрос: в каком возрастном диапазоне ты сейчас?",
+      "Это не про цифры в паспорте, а про то, какие задачи коже чаще всего актуальны.",
+    ],
+    input: {
+      kind: "choice",
+      id: "ageRange",
+      opts: [
+        { v: "18-24", l: "18–24" },
+        { v: "25-34", l: "25–34" },
+        { v: "35-44", l: "35–44" },
+        { v: "45+", l: "45+" },
+      ],
+    },
+  },
   // 4 — Story pause
   {
     lines: [
@@ -119,6 +141,22 @@ const stages: Stage[] = [
       ],
     },
   },
+  // 6 — Care experience
+  {
+    lines: [
+      "И ещё скажи, насколько ты уже дружишь с уходом?",
+      "Так я не предложу «финального босса» кислот человеку, который только купил первую пенку.",
+    ],
+    input: {
+      kind: "choice",
+      id: "experienceLevel",
+      opts: [
+        { v: "beginner", l: "Начинающий" },
+        { v: "middle", l: "Средний опыт" },
+        { v: "advanced", l: "Продвинутый" },
+      ],
+    },
+  },
   // 6 — Budget bridge prefill (no grandma lines)
   {
     lines: [],
@@ -143,6 +181,24 @@ const stages: Stage[] = [
         { v: "high", l: "2 500–5 000 ₽" },
         { v: "any", l: "Бюджет не главное" },
         { v: "unsure", l: "Пока не знаю" },
+      ],
+    },
+  },
+  // 8 — User values
+  {
+    lines: [
+      "Теперь выберем, что для тебя важнее всего в подборе.",
+      "Кому-то нужен минимализм, кому-то этичность, а кому-то — максимальный результат без переплаты.",
+    ],
+    input: {
+      kind: "choice",
+      id: "valuePreference",
+      opts: [
+        { v: "balance", l: "Баланс цены и качества" },
+        { v: "minimal", l: "Минимализм: только необходимое" },
+        { v: "result", l: "Результативность" },
+        { v: "ethics", l: "Этичность: vegan / cruelty-free" },
+        { v: "luxury", l: "Люкс и приятные текстуры" },
       ],
     },
   },
@@ -223,6 +279,7 @@ interface ChatMsg {
 function mapToAnswers(raw: Record<string, string | string[]>): QuestionnaireAnswers {
   const concern = (raw.concern as string) ?? "";
   const behavior = (raw.behavior as string) ?? "";
+  const restrictions = Array.isArray(raw.restrictions) ? raw.restrictions : [];
 
   let skinType = "normal";
   if (behavior === "dry" || concern === "dry") skinType = "dry";
@@ -252,11 +309,16 @@ function mapToAnswers(raw: Record<string, string | string[]>): QuestionnaireAnsw
   return {
     skinType,
     budgetRange: (raw.budget as string) ?? "",
-    ageRange: "26-35",
+    ageRange: (raw.ageRange as string) ?? "25-34",
     concerns: concerns.length > 0 ? concerns : ["dullness"],
     morningFeel,
     lifestyle: "mixed",
     stress,
+    routinePreference: (raw.routine as string) ?? "basic",
+    restrictions,
+    texturePreference: (raw.texture as string) ?? "advice",
+    experienceLevel: (raw.experienceLevel as string) ?? "beginner",
+    valuePreference: (raw.valuePreference as string) ?? "balance",
   };
 }
 

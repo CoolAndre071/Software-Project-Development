@@ -7,12 +7,15 @@ All notable changes to KOYASH are documented in this file. The project follows S
 ### Added
 
 - Added the customer-approved KOYASH logo asset for the updated product flow.
+- Added a product catalogue generated from the customer-provided KOYASH dataset.
+- Added a deterministic recommendation engine with budget, restriction, and preference filtering.
+- Added product and design documentation for the approved KOYASH direction.
 
 ### Changed
 
 - Reworked the landing-to-questionnaire experience with the approved visual direction.
 - Replaced the previous form-style questionnaire with a warmer chat-style flow.
-- Refreshed the recommendation result page while preserving budget-range output.
+- Reworked the recommendation result page to show real product cards with prices, links, reasons, warnings, and usage guidance.
 - Updated typography to match the approved design direction.
 
 ## [1.0.0] - 2026-06-21
