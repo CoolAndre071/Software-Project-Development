@@ -11,6 +11,7 @@ All notable changes to KOYASH are documented in this file. The project follows S
 - Added a deterministic recommendation engine with budget, restriction, and preference filtering.
 - Added product and design documentation for the approved KOYASH direction.
 - Added Assignment 4 quality requirements, quality requirement tests, testing documentation, and CI quality gates.
+- Added Week 4 UAT scenarios and report evidence templates.
 
 ### Changed
 
