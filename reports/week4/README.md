@@ -33,6 +33,7 @@
 - Added a product catalogue generated from the customer-provided KOYASH dataset.
 - Added deterministic recommendation logic without LLM usage.
 - Updated the result page to show real product cards with prices, links, reasons, warnings, and usage guidance.
+- Added an LLM-ready placeholder for future personalized `Почему подойдёт именно вам` explanations.
 - Added safety notes and a consultation escalation link.
 - Added quality requirements, automated recommendation tests, dataset QA, and GitLab CI quality gates.
 
@@ -58,7 +59,7 @@
 ## Not Addressed in This Sprint
 
 - Full user account/history functionality remains deferred because Assignment 4 prioritized customer-approved MVP2 flow, dataset-backed recommendations, and quality automation.
-- LLM-based ingredient analysis remains deferred because the MVP rule keeps recommendations deterministic and product-catalogue-backed.
+- LLM-based ingredient analysis and LLM-based product selection remain deferred because the MVP rule keeps recommendations deterministic and product-catalogue-backed. Only the explanation-text integration point is prepared.
 - Full backend/database deployment remains a follow-up risk unless the team selects it for a later Sprint.
 
 ## Quality Model

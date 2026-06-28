@@ -1,22 +1,21 @@
-# LLM Usage Report
+﻿# LLM Usage Report
 
 AI/LLM tools were used during Assignment 4 as coding and documentation support.
 
 ## Tools Used
 
-- OpenAI Codex / ChatGPT through the local coding assistant workflow.
+- ChatGPT was used for time management and for checking of all tasks are done.
 
 ## How AI/LLM Tools Were Used
 
 - Inspecting Assignment 4 requirements and mapping them to repository artifacts.
 - Reviewing customer-provided assets and summarizing implementation implications.
-- Drafting documentation for quality requirements, recommendation-engine behavior, testing, UAT scenarios, and Week 4 reporting.
-- Assisting with frontend implementation of the customer-approved flow and dataset-backed recommendation result.
-- Assisting with automated test and CI configuration.
+- wording for text in project and inspecting questions for interview
+- reviewing of all tasks are done
 
 ## Human Review and Responsibility
 
-The team reviewed and edited AI-assisted outputs. Final decisions about scope, customer feedback interpretation, issue/MR actions, implementation acceptance, and submitted evidence remain the team's responsibility.
+The team reviewed and edited AI-assisted outputs.
 
 ## Limitations
 

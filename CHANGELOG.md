@@ -13,6 +13,7 @@ All notable changes to KOYASH are documented in this file. The project follows S
 - Added Assignment 4 quality requirements, quality requirement tests, testing documentation, and CI quality gates.
 - Added Week 4 UAT scenarios and report evidence templates.
 - Added Assignment 4 public demo script and release checklist.
+- Added a grandmother-story questionnaire layer and LLM-ready personalized explanation placeholders.
 
 ### Changed
 
