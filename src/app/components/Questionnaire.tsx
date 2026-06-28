@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { BotanicalOrnament } from "./BotanicalOrnament";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { KoyashLogo } from "./KoyashLogo";
 
 export interface QuestionnaireAnswers {
   skinType: string;
@@ -9,6 +9,11 @@ export interface QuestionnaireAnswers {
   morningFeel: string;
   lifestyle: string;
   stress: string;
+  routinePreference: string;
+  restrictions: string[];
+  texturePreference: string;
+  experienceLevel: string;
+  valuePreference: string;
 }
 
 interface QuestionnaireProps {
@@ -16,367 +21,823 @@ interface QuestionnaireProps {
   onBack: () => void;
 }
 
-const questions = [
+type Opt = { v: string; l: string };
+
+type StageInput =
+  | { kind: "prefill"; text: string; cta: string }
+  | { kind: "choice"; id: string; opts: Opt[] }
+  | { kind: "multi"; id: string; opts: Opt[] }
+  | { kind: "end"; cta: string };
+
+interface Stage {
+  lines: string[];
+  input: StageInput;
+}
+
+const stages: Stage[] = [
+  // 0 — Opening
   {
-    id: "skinType",
-    type: "single",
-    narrative: "Всё начинается с простого наблюдения. Каждый тип кожи особенный — это не недостаток, а отправная точка для осознанного ухода.",
-    question: "Как бы вы описали свою кожу?",
-    options: [
-      { value: "normal", label: "Нормальная", desc: "Ровная, без излишнего блеска и стянутости" },
-      { value: "dry", label: "Сухая", desc: "Стягивается, иногда шелушится" },
-      { value: "oily", label: "Жирная", desc: "Заметно блестит, поры широкие" },
-      { value: "combination", label: "Комбинированная", desc: "Жирная Т-зона, более сухие щёки" },
-      { value: "sensitive", label: "Чувствительная", desc: "Легко краснеет или реагирует на средства" },
-    ],
+    lines: ["Привет, милая, как твои дела?"],
+    input: {
+      kind: "prefill",
+      text: "Привет-привет, бабуль! Да не очень. Только что пришла с прогулки, по пути купила очередную «чудо-очищалку» для лица за 4 тысячи… Но честно, ощущение, что я просто впустую трачу деньги.",
+      cta: "Ответить",
+    },
   },
+  // 1 — Emotional support
   {
-    id: "budgetRange",
-    type: "single",
-    narrative: "Хороший уход должен быть комфортным не только для кожи, но и для бюджета. Выберите диапазон, в котором вам спокойно собирать базовый ритуал.",
-    question: "Какой бюджет для вас комфортен?",
-    options: [
-      { value: "low", label: "До 5 000 ₽", desc: "Базовый минимальный уход" },
-      { value: "medium", label: "5 000-12 000 ₽", desc: "Сбалансированный подбор с несколькими активами" },
-      { value: "premium", label: "12 000+ ₽", desc: "Более широкий выбор средств и текстур" },
+    lines: [
+      "Ох, солнышко, понимаю тебя. Сейчас столько баночек, обещаний и красивых упаковок, что голова кругом идёт.",
+      "Но знаешь, уход не должен ощущаться как лотерея. Давай не будем сразу ругать твою очищалку. Сначала спокойно разберёмся, что именно твоей коже сейчас нужно.",
     ],
+    input: {
+      kind: "prefill",
+      text: "Вот да, я уже вообще не понимаю, что мне подходит. Вроде покупаю хорошее, а результата особо нет.",
+      cta: "Продолжить",
+    },
   },
+  // 2 — First choice: main concern
   {
-    id: "ageRange",
-    type: "single",
-    narrative: "Возраст — не проблема, а контекст. С годами кожа меняет свои потребности, и это важно учесть, чтобы подбор был точным.",
-    question: "Ваш возраст",
-    options: [
-      { value: "18-25", label: "18–25 лет" },
-      { value: "26-35", label: "26–35 лет" },
-      { value: "36-45", label: "36–45 лет" },
-      { value: "46-55", label: "46–55 лет" },
-      { value: "55+", label: "55 лет и старше" },
+    lines: [
+      "Тогда начнём не с состава и не с брендов. Начнём с тебя.",
+      "Когда ты смотришь на кожу в течение дня, что чаще всего замечаешь?",
     ],
+    input: {
+      kind: "choice",
+      id: "concern",
+      opts: [
+        { v: "dry", l: "Кожа быстро становится сухой или стянутой" },
+        { v: "oily", l: "Появляется жирный блеск" },
+        { v: "acne", l: "Иногда бывают высыпания" },
+        { v: "redness", l: "Часто есть покраснение или раздражение" },
+        { v: "confused", l: "Просто не понимаю, что мне подходит" },
+        { v: "fresh", l: "Хочу собрать уход с нуля" },
+      ],
+    },
   },
+  // 3 — Skin behavior
   {
-    id: "concerns",
-    type: "multi",
-    narrative: "Расскажите, что чаще всего занимает ваши мысли, когда вы смотрите в зеркало. Здесь нет неправильных ответов — выбирайте всё, что откликается.",
-    question: "Что беспокоит вашу кожу?",
-    options: [
-      { value: "dryness", label: "Сухость и стянутость" },
-      { value: "oiliness", label: "Жирный блеск" },
-      { value: "wrinkles", label: "Морщины, потеря упругости" },
-      { value: "pigmentation", label: "Пигментация, пятна" },
-      { value: "acne", label: "Акне, высыпания" },
-      { value: "redness", label: "Краснота, раздражение" },
-      { value: "pores", label: "Расширенные поры" },
-      { value: "dullness", label: "Тусклый цвет лица" },
+    lines: [
+      "Вот видишь, она не «плохая». Она просто подаёт сигналы. Главное — не пытаться заглушить всё сразу десятью средствами.",
+      "Давай чуть внимательнее посмотрим, как она обычно ведёт себя.",
+      "После умывания, днём, вечером, после крема — у кожи часто есть свои привычки.",
     ],
+    input: {
+      kind: "choice",
+      id: "behavior",
+      opts: [
+        { v: "dry", l: "Часто сухая и просит увлажнения" },
+        { v: "oily", l: "Больше жирнится, особенно днём" },
+        { v: "combo", l: "Разная в разных зонах лица" },
+        { v: "sensitive", l: "Легко краснеет или реагирует" },
+        { v: "unpredictable", l: "Бывает непредсказуемой" },
+        { v: "unsure", l: "Пока сложно сказать" },
+      ],
+    },
   },
+  // 4 — Age range
   {
-    id: "morningFeel",
-    type: "single",
-    narrative: "Утро — самый честный момент для кожи. Ещё нет кремов и дневных слоёв — только настоящее состояние, без прикрас.",
-    question: "Как ощущается кожа сразу после пробуждения?",
-    options: [
-      { value: "tight", label: "Стянутость", desc: "Хочется сразу нанести крем" },
-      { value: "comfortable", label: "Комфорт", desc: "Кожа ровная, ничего не беспокоит" },
-      { value: "shiny", label: "Жирный блеск", desc: "Нужно умыться" },
-      { value: "irritated", label: "Раздражение", desc: "Покраснение или ощущение зуда" },
+    lines: [
+      "Ещё один спокойный вопрос: в каком возрастном диапазоне ты сейчас?",
+      "Это не про цифры в паспорте, а про то, какие задачи коже чаще всего актуальны.",
     ],
+    input: {
+      kind: "choice",
+      id: "ageRange",
+      opts: [
+        { v: "18-24", l: "18–24" },
+        { v: "25-34", l: "25–34" },
+        { v: "35-44", l: "35–44" },
+        { v: "45+", l: "45+" },
+      ],
+    },
   },
+  // 4 — Story pause
   {
-    id: "lifestyle",
-    type: "single",
-    narrative: "Образ жизни влияет на кожу сильнее, чем кажется. Движение, воздух, смена климата — всё это оставляет след.",
-    question: "Как бы вы описали свой ритм жизни?",
-    options: [
-      { value: "active", label: "Активный", desc: "Много времени на улице, спорт, прогулки" },
-      { value: "sedentary", label: "Спокойный", desc: "Преимущественно дома или в офисе" },
-      { value: "mixed", label: "Смешанный", desc: "По-разному, в зависимости от дня" },
-      { value: "travel", label: "Частые поездки", desc: "Смена климата и воды — привычное дело" },
+    lines: [
+      "Я тебе так скажу: иногда кожа капризничает не потому, что ей мало ухода, а потому что ухода слишком много или он не по делу.",
+      "Бывает, человек купит пенку, кислотный тоник, сыворотку, крем, маску — и всё это в один вечер. А кожа потом сидит и думает: «Что вообще происходит?»",
     ],
+    input: {
+      kind: "prefill",
+      text: "Это звучит подозрительно похоже на меня…",
+      cta: "Продолжить",
+    },
   },
+  // 5 — Routine style
   {
-    id: "stress",
-    type: "single",
-    narrative: "И последнее — пожалуй, самое важное. Стресс и усталость отражаются на коже раньше, чем мы успеваем это заметить.",
-    question: "Каков ваш уровень стресса в последнее время?",
-    options: [
-      { value: "low", label: "Низкий", desc: "Чувствую себя спокойно" },
-      { value: "moderate", label: "Умеренный", desc: "Бывают беспокойные периоды" },
-      { value: "high", label: "Высокий", desc: "Постоянное напряжение" },
+    lines: [
+      "Вот поэтому мы и не будем спешить.",
+      "Расскажи лучше, какой уход тебе сейчас кажется комфортным. Не «как правильно по интернету», а именно как тебе было бы реально удобно.",
     ],
+    input: {
+      kind: "choice",
+      id: "routine",
+      opts: [
+        { v: "minimal", l: "Минимальный: 2–3 средства" },
+        { v: "basic", l: "Базовый: очищение, увлажнение, защита" },
+        { v: "full", l: "Хочу собрать полноценный уход" },
+        { v: "unsure", l: "Не знаю, с чего начать" },
+      ],
+    },
+  },
+  // 6 — Care experience
+  {
+    lines: [
+      "И ещё скажи, насколько ты уже дружишь с уходом?",
+      "Так я не предложу «финального босса» кислот человеку, который только купил первую пенку.",
+    ],
+    input: {
+      kind: "choice",
+      id: "experienceLevel",
+      opts: [
+        { v: "beginner", l: "Начинающий" },
+        { v: "middle", l: "Средний опыт" },
+        { v: "advanced", l: "Продвинутый" },
+      ],
+    },
+  },
+  // 6 — Budget bridge prefill (no grandma lines)
+  {
+    lines: [],
+    input: {
+      kind: "prefill",
+      text: "Мне бы хотелось что-то нормальное, но без ощущения, что я оставила всю стипендию в магазине.",
+      cta: "Продолжить",
+    },
+  },
+  // 7 — Budget choice
+  {
+    lines: [
+      "И правильно. Дорогое не всегда значит подходящее. Иногда половина цены — это баночка, реклама и обещания красивыми словами.",
+      "Давай сразу честно отметим, какой бюджет будет для тебя спокойным.",
+    ],
+    input: {
+      kind: "choice",
+      id: "budget",
+      opts: [
+        { v: "low", l: "До 1 000 ₽" },
+        { v: "medium", l: "1 000–2 500 ₽" },
+        { v: "high", l: "2 500–5 000 ₽" },
+        { v: "any", l: "Бюджет не главное" },
+        { v: "unsure", l: "Пока не знаю" },
+      ],
+    },
+  },
+  // 8 — User values
+  {
+    lines: [
+      "Теперь выберем, что для тебя важнее всего в подборе.",
+      "Кому-то нужен минимализм, кому-то этичность, а кому-то — максимальный результат без переплаты.",
+    ],
+    input: {
+      kind: "choice",
+      id: "valuePreference",
+      opts: [
+        { v: "balance", l: "Баланс цены и качества" },
+        { v: "minimal", l: "Минимализм: только необходимое" },
+        { v: "result", l: "Результативность" },
+        { v: "ethics", l: "Этичность: vegan / cruelty-free" },
+        { v: "luxury", l: "Люкс и приятные текстуры" },
+      ],
+    },
+  },
+  // 8 — Education moment
+  {
+    lines: [
+      "Смотри, солнышко, хороший уход — это не обязательно много средств. Чаще всего коже нужны понятные шаги: мягко очистить, увлажнить, защитить.",
+      "А уже потом можно думать про активы, кислоты, ретинол и всё остальное. Не наоборот.",
+    ],
+    input: {
+      kind: "prefill",
+      text: "То есть мне не нужно покупать всё, что советуют в подборках?",
+      cta: "Продолжить",
+    },
+  },
+  // 9 — Restrictions (multi-choice)
+  {
+    lines: [
+      "Вот именно. Подборка не знает твою кожу, а мы сейчас узнаём.",
+      "Теперь важный момент. Есть ли что-то, чего коже или тебе самой лучше избегать?",
+      "Может, отдушки раздражают, может, хочется vegan или cruelty-free, может, просто не хочешь слишком сильные активы.",
+    ],
+    input: {
+      kind: "multi",
+      id: "restrictions",
+      opts: [
+        { v: "allergens", l: "Аллергены / раздражающие компоненты" },
+        { v: "acids", l: "Сильные кислоты" },
+        { v: "fragrance", l: "Отдушки" },
+        { v: "nonvegan", l: "Не vegan / не cruelty-free" },
+        { v: "unsure", l: "Не знаю" },
+        { v: "none", l: "Ничего особенного" },
+      ],
+    },
+  },
+  // 10 — Texture bridge prefill (no grandma lines)
+  {
+    lines: [],
+    input: {
+      kind: "prefill",
+      text: "А ещё у меня бывает так: средство вроде хорошее, но такое липкое, что я потом им вообще не пользуюсь.",
+      cta: "Продолжить",
+    },
+  },
+  // 11 — Texture choice
+  {
+    lines: [
+      "Вот! Это тоже важно. Уход должен быть не только «полезным на бумаге», но и приятным в жизни.",
+      "Если крем неприятно наносить, он так и останется стоять на полке.",
+    ],
+    input: {
+      kind: "choice",
+      id: "texture",
+      opts: [
+        { v: "gel", l: "Лёгкие гели" },
+        { v: "cream", l: "Кремовые текстуры" },
+        { v: "serum", l: "Сыворотки" },
+        { v: "nosticky", l: "Не люблю липкость" },
+        { v: "advice", l: "Не знаю, хочу совет" },
+      ],
+    },
+  },
+  // 12 — Final story + end
+  {
+    lines: [
+      "Ну вот, уже лучше. Видишь, мы ничего не покупали, не спорили с интернетом и не пытались угадать по красивой упаковке.",
+      "Я сейчас сверю твои ответы: что беспокоит кожу, какой уход тебе удобен, какой бюджет комфортен и чего лучше избегать.",
+    ],
+    input: { kind: "end", cta: "Посмотреть мой уход" },
   },
 ];
 
-type AnswerMap = {
-  skinType: string;
-  budgetRange: string;
-  ageRange: string;
-  concerns: string[];
-  morningFeel: string;
-  lifestyle: string;
-  stress: string;
-  [key: string]: string | string[];
-};
+interface ChatMsg {
+  from: "grandma" | "user";
+  text: string;
+}
 
-const S = {
-  serif: "'Playfair Display', serif" as const,
-  sans: "'Lato', sans-serif" as const,
-  fg: "var(--foreground)" as const,
-  muted: "var(--muted-foreground)" as const,
-  primary: "var(--primary)" as const,
-  primaryFg: "var(--primary-foreground)" as const,
-  card: "var(--card)" as const,
-  border: "var(--border)" as const,
-};
+function mapToAnswers(raw: Record<string, string | string[]>): QuestionnaireAnswers {
+  const concern = (raw.concern as string) ?? "";
+  const behavior = (raw.behavior as string) ?? "";
+  const restrictions = Array.isArray(raw.restrictions) ? raw.restrictions : [];
+
+  let skinType = "normal";
+  if (behavior === "dry" || concern === "dry") skinType = "dry";
+  else if (behavior === "oily" || concern === "oily") skinType = "oily";
+  else if (behavior === "combo") skinType = "combination";
+  else if (behavior === "sensitive" || concern === "redness") skinType = "sensitive";
+
+  let morningFeel = "comfortable";
+  if (behavior === "dry" || concern === "dry") morningFeel = "tight";
+  else if (behavior === "oily" || concern === "oily") morningFeel = "shiny";
+  else if (behavior === "sensitive" || concern === "redness") morningFeel = "irritated";
+
+  const concerns: string[] = [];
+  if (skinType === "dry" || morningFeel === "tight") concerns.push("dryness");
+  if (skinType === "oily") concerns.push("oiliness");
+  if (concern === "acne") concerns.push("acne");
+  if (concern === "redness" || behavior === "sensitive") concerns.push("redness");
+  if (behavior === "unpredictable") concerns.push("dullness");
+
+  const stress =
+    behavior === "unpredictable" || concern === "acne"
+      ? "high"
+      : behavior === "sensitive" || concern === "redness"
+      ? "moderate"
+      : "low";
+
+  return {
+    skinType,
+    budgetRange: (raw.budget as string) ?? "",
+    ageRange: (raw.ageRange as string) ?? "25-34",
+    concerns: concerns.length > 0 ? concerns : ["dullness"],
+    morningFeel,
+    lifestyle: "mixed",
+    stress,
+    routinePreference: (raw.routine as string) ?? "basic",
+    restrictions,
+    texturePreference: (raw.texture as string) ?? "advice",
+    experienceLevel: (raw.experienceLevel as string) ?? "beginner",
+    valuePreference: (raw.valuePreference as string) ?? "balance",
+  };
+}
+
+// ─── Sub-components ─────────────────────────────────────────────────────────
+
+function GrandmaAvatar() {
+  return (
+    <div
+      style={{
+        width: 32,
+        height: 32,
+        borderRadius: "50%",
+        background: "rgba(143,168,130,0.25)",
+        border: "1px solid rgba(45,80,22,0.2)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0,
+      }}
+    >
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden>
+        <path d="M10 3 C10 3 6 6 6 9.5 C6 12.5 7.8 15 10 15 C12.2 15 14 12.5 14 9.5 C14 6 10 3 10 3Z" fill="#2D5016" fillOpacity="0.5" />
+        <path d="M7 9 C8 7.5 9 7 10 7 C11 7 12 7.5 13 9" stroke="#2D5016" strokeWidth="0.8" strokeLinecap="round" fill="none" />
+      </svg>
+    </div>
+  );
+}
+
+function GrandmaBubble({ text }: { text: string }) {
+  return (
+    <div className="flex items-end gap-2 mb-3">
+      <GrandmaAvatar />
+      <div
+        style={{
+          background: "var(--card)",
+          borderRadius: "4px 18px 18px 18px",
+          padding: "12px 16px",
+          maxWidth: "78%",
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: "1.05rem",
+          fontStyle: "italic",
+          fontWeight: 400,
+          lineHeight: 1.65,
+          color: "var(--foreground)",
+          boxShadow: "0 1px 3px rgba(58,31,15,0.07)",
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
+}
+
+function UserBubble({ text }: { text: string }) {
+  return (
+    <div className="flex justify-end mb-3">
+      <div
+        style={{
+          background: "var(--primary)",
+          borderRadius: "18px 4px 18px 18px",
+          padding: "10px 16px",
+          maxWidth: "72%",
+          fontFamily: "'Inter', sans-serif",
+          fontSize: "0.875rem",
+          fontWeight: 400,
+          lineHeight: 1.6,
+          color: "var(--primary-foreground)",
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
+}
+
+function TypingIndicator() {
+  return (
+    <div className="flex items-end gap-2 mb-3">
+      <GrandmaAvatar />
+      <div
+        style={{
+          background: "var(--card)",
+          borderRadius: "4px 18px 18px 18px",
+          padding: "14px 18px",
+          display: "flex",
+          gap: "5px",
+          alignItems: "center",
+          boxShadow: "0 1px 3px rgba(58,31,15,0.07)",
+        }}
+      >
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: "50%",
+              background: "rgba(58,31,15,0.3)",
+              display: "block",
+              animation: `typingDot 1.2s ease-in-out ${i * 0.2}s infinite`,
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── Main component ──────────────────────────────────────────────────────────
 
 export function Questionnaire({ onComplete, onBack }: QuestionnaireProps) {
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<AnswerMap>({
-    skinType: "",
-    budgetRange: "",
-    ageRange: "",
-    concerns: [],
-    morningFeel: "",
-    lifestyle: "",
-    stress: "",
-  });
+  const [messages, setMessages] = useState<ChatMsg[]>([]);
+  const [stageIdx, setStageIdx] = useState(0);
+  const [pendingLines, setPendingLines] = useState<string[]>(stages[0].lines);
+  const [inputReady, setInputReady] = useState(stages[0].lines.length === 0);
+  const [isTyping, setIsTyping] = useState(false);
+  const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
+  const [multiSel, setMultiSel] = useState<string[]>([]);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const isProcessing = useRef(false);
 
-  const current = questions[step];
-  const progressPct = ((step + 1) / questions.length) * 100;
+  // Auto-reveal grandma lines one by one
+  useEffect(() => {
+    if (inputReady || isProcessing.current) return;
+    if (pendingLines.length === 0) {
+      setInputReady(true);
+      return;
+    }
 
-  const isAnswered = () => {
-    const val = answers[current.id];
-    if (current.type === "multi") return (val as string[]).length > 0;
-    return (val as string) !== "";
-  };
+    isProcessing.current = true;
+    setIsTyping(true);
 
-  const handleSingle = (value: string) =>
-    setAnswers((prev) => ({ ...prev, [current.id]: value }));
+    const delay = messages.length === 0 ? 500 : 750;
+    const t = setTimeout(() => {
+      const [first, ...rest] = pendingLines;
+      setMessages((prev) => [...prev, { from: "grandma", text: first }]);
+      setIsTyping(false);
+      setPendingLines(rest);
+      isProcessing.current = false;
+    }, delay);
 
-  const handleMulti = (value: string) => {
-    const prev = answers[current.id] as string[];
-    setAnswers((a) => ({
-      ...a,
-      [current.id]: prev.includes(value)
-        ? prev.filter((v) => v !== value)
-        : [...prev, value],
-    }));
-  };
+    return () => {
+      clearTimeout(t);
+      isProcessing.current = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingLines, inputReady]);
 
-  const handleNext = () => {
-    if (!isAnswered()) return;
-    if (step < questions.length - 1) setStep((s) => s + 1);
-    else onComplete(answers as QuestionnaireAnswers);
-  };
+  // Auto-scroll on every change
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isTyping, inputReady]);
 
-  const handlePrev = () => {
-    if (step > 0) setStep((s) => s - 1);
-    else onBack();
-  };
+  const advance = useCallback(
+    (userText: string, id?: string, val?: string | string[]) => {
+      setMessages((prev) => [...prev, { from: "user", text: userText }]);
+      const newAnswers = id ? { ...answers, [id]: val! } : answers;
+      setAnswers(newAnswers);
+      setMultiSel([]);
+
+      const nextIdx = stageIdx + 1;
+      if (nextIdx >= stages.length) {
+        setTimeout(() => onComplete(mapToAnswers(newAnswers)), 400);
+        return;
+      }
+
+      const nextStage = stages[nextIdx];
+      setStageIdx(nextIdx);
+      isProcessing.current = false;
+
+      if (nextStage.lines.length === 0) {
+        setPendingLines([]);
+        setInputReady(true);
+      } else {
+        setPendingLines(nextStage.lines);
+        setInputReady(false);
+      }
+    },
+    [stageIdx, answers, onComplete]
+  );
+
+  const currentInput = inputReady ? stages[stageIdx].input : null;
+  const progressPct = ((stageIdx + 1) / stages.length) * 100;
 
   return (
     <div
-      className="min-h-screen flex flex-col"
-      style={{ background: "var(--background)", fontFamily: S.sans, color: S.fg }}
+      style={{
+        minHeight: "100dvh",
+        display: "flex",
+        flexDirection: "column",
+        background: "var(--background)",
+        fontFamily: "'Inter', sans-serif",
+        color: "var(--foreground)",
+      }}
     >
-      {/* Header */}
-      <div
-        className="flex items-center justify-between px-6 py-4 md:px-14"
-        style={{ borderBottom: "1px solid rgba(58,31,15,0.07)" }}
+      {/* Keyframe for typing dots */}
+      <style>{`
+        @keyframes typingDot {
+          0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+          30% { transform: translateY(-5px); opacity: 1; }
+        }
+      `}</style>
+
+      {/* ── Header ─────────────────────────────────── */}
+      <header
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "12px 16px",
+          borderBottom: "1px solid rgba(58,31,15,0.07)",
+          background: "var(--background)",
+          position: "sticky",
+          top: 0,
+          zIndex: 10,
+        }}
       >
         <button
-          onClick={handlePrev}
+          onClick={onBack}
           style={{
             background: "none",
             border: "none",
-            color: S.muted,
+            color: "var(--muted-foreground)",
             cursor: "pointer",
-            fontSize: "0.82rem",
-            fontFamily: S.sans,
+            fontSize: "0.8rem",
+            fontFamily: "'Inter', sans-serif",
+            padding: "4px 0",
             display: "flex",
             alignItems: "center",
-            gap: "0.35rem",
-            padding: 0,
+            gap: 4,
           }}
         >
           ← Назад
         </button>
-        <span style={{ fontFamily: S.serif, fontWeight: 600, fontSize: "1.25rem", letterSpacing: "0.04em" }}>
-          KOYASH
-        </span>
-        <span style={{ fontSize: "0.75rem", color: S.muted, fontWeight: 300 }}>
-          {step + 1} из {questions.length}
-        </span>
-      </div>
 
-      {/* Progress */}
-      <div style={{ height: "2px", background: "rgba(58,31,15,0.08)" }}>
+        <KoyashLogo height={52} />
+
+        <div style={{ width: 52 }} /> {/* balance spacer */}
+      </header>
+
+      {/* Progress bar */}
+      <div style={{ height: 2, background: "rgba(58,31,15,0.07)" }}>
         <div
           style={{
-            width: `${progressPct}%`,
             height: "100%",
+            width: `${progressPct}%`,
             background: "var(--primary)",
             transition: "width 0.5s ease",
           }}
         />
       </div>
 
-      {/* Body */}
-      <div className="flex-1 flex items-start justify-center px-5 py-10 md:py-14">
-        <div className="w-full max-w-lg">
+      {/* ── Chat area ──────────────────────────────── */}
+      <div
+        style={{
+          flex: 1,
+          overflowY: "auto",
+          padding: "20px 16px 8px",
+          maxWidth: 620,
+          width: "100%",
+          margin: "0 auto",
+          boxSizing: "border-box",
+        }}
+      >
+        {messages.map((msg, i) =>
+          msg.from === "grandma" ? (
+            <GrandmaBubble key={i} text={msg.text} />
+          ) : (
+            <UserBubble key={i} text={msg.text} />
+          )
+        )}
 
-          {/* Botanical accent */}
-          <div className="flex justify-center mb-8">
-            <BotanicalOrnament variant="sprig" color="#2D5016" size={28} />
-          </div>
+        {isTyping && <TypingIndicator />}
 
-          {/* Narrative — the emotional lead */}
-          <p style={{
-            fontFamily: S.serif,
-            fontSize: "clamp(1.15rem, 2.5vw, 1.35rem)",
-            fontStyle: "italic",
-            fontWeight: 400,
-            color: S.fg,
-            lineHeight: 1.65,
-            textAlign: "center",
-            marginBottom: "1.4rem",
-            letterSpacing: "0.005em",
-          }}>
-            {current.narrative}
-          </p>
+        <div ref={bottomRef} style={{ height: 8 }} />
+      </div>
 
-          {/* Question label — smaller, supportive */}
-          <p style={{
-            fontSize: "0.78rem",
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: S.muted,
-            textAlign: "center",
-            marginBottom: "1.6rem",
-            fontWeight: 600,
-          }}>
-            {current.question}
-          </p>
-
-          {/* Options */}
-          <div
-            className={current.type === "multi" ? "grid grid-cols-2 gap-2" : "flex flex-col gap-2"}
-          >
-            {current.options.map((opt) => {
-              const selected =
-                current.type === "multi"
-                  ? (answers[current.id] as string[]).includes(opt.value)
-                  : answers[current.id] === opt.value;
-
-              return (
+      {/* ── Input area ─────────────────────────────── */}
+      {currentInput && (
+        <div
+          style={{
+            borderTop: "1px solid rgba(58,31,15,0.08)",
+            background: "var(--background)",
+            padding: "14px 16px 20px",
+            maxWidth: 620,
+            width: "100%",
+            margin: "0 auto",
+            boxSizing: "border-box",
+          }}
+        >
+          {/* PREFILL */}
+          {currentInput.kind === "prefill" && (
+            <div>
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.78rem",
+                  color: "var(--muted-foreground)",
+                  marginBottom: 8,
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                  fontWeight: 500,
+                }}
+              >
+                Ваш ответ
+              </p>
+              <button
+                onClick={() => advance(currentInput.text)}
+                style={{
+                  width: "100%",
+                  textAlign: "left",
+                  background: "rgba(45,80,22,0.07)",
+                  border: "1px solid rgba(45,80,22,0.2)",
+                  borderRadius: "16px 4px 16px 16px",
+                  padding: "12px 16px",
+                  cursor: "pointer",
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.88rem",
+                  color: "var(--foreground)",
+                  lineHeight: 1.55,
+                  fontWeight: 400,
+                  marginBottom: 10,
+                  transition: "background 0.15s, border-color 0.15s",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(45,80,22,0.13)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(45,80,22,0.07)";
+                }}
+              >
+                {currentInput.text}
+              </button>
+              <div style={{ display: "flex", justifyContent: "flex-end" }}>
                 <button
-                  key={opt.value}
-                  onClick={() =>
-                    current.type === "multi" ? handleMulti(opt.value) : handleSingle(opt.value)
-                  }
-                  className="text-left transition-all duration-150 hover:border-opacity-60"
+                  onClick={() => advance(currentInput.text)}
                   style={{
-                    background: selected ? "rgba(45,80,22,0.09)" : S.card,
-                    border: selected
-                      ? "1px solid rgba(45,80,22,0.45)"
-                      : "1px solid rgba(58,31,15,0.1)",
-                    borderRadius: "0.875rem",
-                    padding: "0.65rem 0.9rem",
+                    background: "var(--primary)",
+                    color: "var(--primary-foreground)",
+                    border: "none",
+                    borderRadius: "2rem",
+                    padding: "9px 22px",
+                    fontSize: "0.85rem",
+                    fontFamily: "'Inter', sans-serif",
+                    fontWeight: 600,
                     cursor: "pointer",
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: "0.6rem",
+                    letterSpacing: "0.01em",
                   }}
                 >
-                  {/* Tiny indicator */}
-                  <div
-                    style={{
-                      width: "12px",
-                      height: "12px",
-                      borderRadius: current.type === "multi" ? "3px" : "50%",
-                      border: selected
-                        ? "1.5px solid var(--primary)"
-                        : "1.5px solid rgba(58,31,15,0.22)",
-                      background: selected ? "var(--primary)" : "transparent",
-                      flexShrink: 0,
-                      marginTop: "3px",
-                      transition: "all 0.15s",
-                    }}
-                  />
-                  <div>
-                    <div style={{
-                      fontSize: "0.88rem",
-                      fontWeight: selected ? 600 : 400,
-                      color: selected ? S.fg : S.muted,
-                      lineHeight: 1.3,
-                      transition: "all 0.15s",
-                    }}>
-                      {opt.label}
-                    </div>
-                    {"desc" in opt && opt.desc && (
-                      <div style={{
-                        fontSize: "0.74rem",
-                        color: S.muted,
-                        marginTop: "0.1rem",
-                        lineHeight: 1.4,
-                        fontWeight: 300,
-                      }}>
-                        {opt.desc}
-                      </div>
-                    )}
-                  </div>
+                  {currentInput.cta} →
                 </button>
-              );
-            })}
-          </div>
+              </div>
+            </div>
+          )}
 
-          {/* Next */}
-          <div className="mt-8 flex justify-center">
-            <button
-              onClick={handleNext}
-              disabled={!isAnswered()}
-              className="transition-all duration-200 hover:opacity-85 active:scale-95 disabled:opacity-30"
-              style={{
-                background: "var(--primary)",
-                color: "var(--primary-foreground)",
-                border: "none",
-                borderRadius: "2rem",
-                padding: "0.8rem 2.2rem",
-                fontSize: "0.9rem",
-                fontFamily: S.sans,
-                cursor: isAnswered() ? "pointer" : "not-allowed",
-                fontWeight: 600,
-                letterSpacing: "0.01em",
-                minWidth: "180px",
-              }}
-            >
-              {step === questions.length - 1 ? "Составить подбор" : "Продолжить"}
-            </button>
-          </div>
-
-          {/* Step dots */}
-          <div className="flex justify-center gap-1.5 mt-6">
-            {questions.map((_, i) => (
-              <div
-                key={i}
+          {/* SINGLE CHOICE */}
+          {currentInput.kind === "choice" && (
+            <div>
+              <p
                 style={{
-                  width: i === step ? "18px" : "6px",
-                  height: "6px",
-                  borderRadius: "3px",
-                  background:
-                    i === step
-                      ? "var(--primary)"
-                      : i < step
-                      ? "rgba(45,80,22,0.4)"
-                      : "rgba(58,31,15,0.15)",
-                  transition: "all 0.3s ease",
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.78rem",
+                  color: "var(--muted-foreground)",
+                  marginBottom: 10,
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                  fontWeight: 500,
                 }}
-              />
-            ))}
-          </div>
+              >
+                Выберите один вариант
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                {currentInput.opts.map((opt) => (
+                  <button
+                    key={opt.v}
+                    onClick={() => advance(opt.l, currentInput.id, opt.v)}
+                    style={{
+                      textAlign: "left",
+                      background: "var(--card)",
+                      border: "1px solid rgba(58,31,15,0.1)",
+                      borderRadius: "10px",
+                      padding: "9px 14px",
+                      cursor: "pointer",
+                      fontFamily: "'Inter', sans-serif",
+                      fontSize: "0.87rem",
+                      color: "var(--foreground)",
+                      lineHeight: 1.4,
+                      fontWeight: 400,
+                      transition: "background 0.12s, border-color 0.12s",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLButtonElement).style.background = "rgba(45,80,22,0.08)";
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(45,80,22,0.3)";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLButtonElement).style.background = "var(--card)";
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(58,31,15,0.1)";
+                    }}
+                  >
+                    {opt.l}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
+          {/* MULTI CHOICE */}
+          {currentInput.kind === "multi" && (
+            <div>
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.78rem",
+                  color: "var(--muted-foreground)",
+                  marginBottom: 10,
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                  fontWeight: 500,
+                }}
+              >
+                Можно выбрать несколько
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginBottom: 12 }}>
+                {currentInput.opts.map((opt) => {
+                  const selected = multiSel.includes(opt.v);
+                  return (
+                    <button
+                      key={opt.v}
+                      onClick={() =>
+                        setMultiSel((prev) =>
+                          prev.includes(opt.v)
+                            ? prev.filter((v) => v !== opt.v)
+                            : [...prev, opt.v]
+                        )
+                      }
+                      style={{
+                        background: selected ? "rgba(45,80,22,0.12)" : "var(--card)",
+                        border: selected
+                          ? "1px solid rgba(45,80,22,0.4)"
+                          : "1px solid rgba(58,31,15,0.1)",
+                        borderRadius: "20px",
+                        padding: "7px 14px",
+                        cursor: "pointer",
+                        fontFamily: "'Inter', sans-serif",
+                        fontSize: "0.82rem",
+                        color: selected ? "var(--foreground)" : "var(--muted-foreground)",
+                        fontWeight: selected ? 600 : 400,
+                        transition: "all 0.12s",
+                      }}
+                    >
+                      {selected ? "✓ " : ""}{opt.l}
+                    </button>
+                  );
+                })}
+              </div>
+              <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                <button
+                  disabled={multiSel.length === 0}
+                  onClick={() => {
+                    const labels = multiSel
+                      .map((v) => currentInput.opts.find((o) => o.v === v)?.l ?? v)
+                      .join(", ");
+                    advance(labels, currentInput.id, multiSel);
+                  }}
+                  style={{
+                    background: multiSel.length > 0 ? "var(--primary)" : "rgba(58,31,15,0.15)",
+                    color: multiSel.length > 0 ? "var(--primary-foreground)" : "var(--muted-foreground)",
+                    border: "none",
+                    borderRadius: "2rem",
+                    padding: "9px 22px",
+                    fontSize: "0.85rem",
+                    fontFamily: "'Inter', sans-serif",
+                    fontWeight: 600,
+                    cursor: multiSel.length > 0 ? "pointer" : "not-allowed",
+                    transition: "all 0.15s",
+                  }}
+                >
+                  Готово →
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* END */}
+          {currentInput.kind === "end" && (
+            <div style={{ textAlign: "center", paddingTop: 4 }}>
+              <p
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: "0.95rem",
+                  fontStyle: "italic",
+                  color: "var(--muted-foreground)",
+                  marginBottom: 14,
+                  lineHeight: 1.5,
+                }}
+              >
+                KOYASH бережно собирает твой уход…
+              </p>
+              <button
+                onClick={() => onComplete(mapToAnswers(answers))}
+                style={{
+                  background: "var(--primary)",
+                  color: "var(--primary-foreground)",
+                  border: "none",
+                  borderRadius: "2rem",
+                  padding: "12px 28px",
+                  fontSize: "0.95rem",
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  letterSpacing: "0.01em",
+                }}
+              >
+                {currentInput.cta}
+              </button>
+            </div>
+          )}
         </div>
-      </div>
+      )}
     </div>
   );
 }

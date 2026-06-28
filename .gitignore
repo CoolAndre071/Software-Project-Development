@@ -1,5 +1,7 @@
 node_modules
 dist
+.test-dist
+.test-results
 .env
 .env.local
 .DS_Store

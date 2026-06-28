@@ -2,6 +2,24 @@
 
 All notable changes to KOYASH are documented in this file. The project follows Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- Added the customer-approved KOYASH logo asset for the updated product flow.
+- Added a product catalogue generated from the customer-provided KOYASH dataset.
+- Added a deterministic recommendation engine with budget, restriction, and preference filtering.
+- Added product and design documentation for the approved KOYASH direction.
+- Added Assignment 4 quality requirements, quality requirement tests, testing documentation, and CI quality gates.
+
+### Changed
+
+- Reworked the landing-to-questionnaire experience with the approved visual direction.
+- Replaced the previous form-style questionnaire with a warmer chat-style flow.
+- Reworked the recommendation result page to show real product cards with prices, links, reasons, warnings, and usage guidance.
+- Updated typography to match the approved design direction.
+- Updated the Definition of Done with maintained test, build, and dataset-quality gates.
+
 ## [1.0.0] - 2026-06-21
 
 ### Added

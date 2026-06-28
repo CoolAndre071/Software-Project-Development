@@ -1,5 +1,31 @@
 stages:
+  - quality
   - test
+  - build
+
+node_quality:
+  stage: quality
+  image: node:20
+  script:
+    - npm ci
+    - npm run qa:dataset
+    - npm run test
+  artifacts:
+    when: always
+    paths:
+      - .test-dist/
+    expire_in: 1 week
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+
+vite_build:
+  stage: build
+  image: node:20
+  script:
+    - npm ci
+    - npm run build
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
 
 lychee:
   stage: test
