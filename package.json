@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "qa:dataset": "node scripts/check-product-data.mjs",
+    "test": "vite build --ssr tests/recommendationEngine.test.ts --outDir .test-dist && node .test-dist/recommendationEngine.test.js",
+    "ci": "npm run qa:dataset && npm run test && npm run build"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
