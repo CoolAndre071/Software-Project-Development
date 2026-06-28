@@ -4,7 +4,7 @@
 
 KOYASH helps users receive a simple, warm, and trustworthy skincare recommendation flow without feeling like they are using a marketplace.
 
-## MVP v1 - Current Sprint
+## MVP v1 - Released Baseline
 
 MVP v1 focuses on the approved main flow:
 
@@ -16,7 +16,7 @@ MVP v1 focuses on the approved main flow:
 - Short explanations showing why each product category was selected.
 - A trustworthy visual style that avoids marketplace-like selling patterns.
 
-## MVP v2 - Next Candidate Scope
+## MVP v2 - Current Sprint
 
 MVP v2 should make recommendations more precise and transparent:
 
@@ -25,6 +25,8 @@ MVP v2 should make recommendations more precise and transparent:
 - Clear product labels for budget, skin type match, and warnings.
 - Improved recommendation logic backed by a maintainable product data structure.
 - More complete verification for edge cases and mobile layouts.
+- Customer-approved landing, questionnaire, and visual direction.
+- Assignment 4 quality gates, CI evidence, and user acceptance testing.
 
 ## MVP v3 - Later Candidate Scope
 
