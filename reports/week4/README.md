@@ -41,7 +41,9 @@
 - Deployed product: [KOYASH live deployment](https://koyash.vercel.app)
 - Local run instructions: [README.md](../../README.md)
 - SemVer release mapped to Assignment 4 increment: TBD
+- Release checklist and notes draft: [release-checklist.md](release-checklist.md)
 - Public sanitized demo video under two minutes: TBD
+- Public demo script: [demo-script.md](demo-script.md)
 
 ## Customer Feedback Response
 
@@ -133,6 +135,7 @@ Place final screenshots in `reports/week4/images/` and embed or link them here b
 - Coverage or test report: TBD
 - Additional QA check result: TBD
 - SemVer release: TBD
+- Public sanitized demo video: TBD
 - Example reviewed issue-linked MR: TBD
 - Product Backlog / Sprint Backlog evidence: TBD
 
@@ -154,7 +157,7 @@ KOYASH now has a customer-approved visual direction, chat-style questionnaire, p
 - Merge the MVP2 implementation MR after review and green CI.
 - Execute at least three UAT scenarios with the customer in a recorded session.
 - Update UAT results, customer review notes/summary, and feedback response status.
-- Create the Assignment 4 SemVer release and public demo video.
+- Create the Assignment 4 SemVer release and record the public demo video using [demo-script.md](demo-script.md).
 - Add final screenshots and CI/release links.
 - Prepare Moodle PDF and presentation materials.
 
